@@ -1,0 +1,124 @@
+{
+  "project": "Birla Opus Procurement Agent - Training & Evaluation Data",
+  "methodology": "Adapted from Grandi et al. (2025) LLM Material Selection evaluation framework",
+  "paper_reference": "https://github.com/grndnl/llm_material_selection_jcise/releases/tag/v1.0",
+  "period": "January 2020 - December 2026 (84 months)",
+  "datasets": {
+    "root": [
+      {
+        "file": "disruption_scenarios.json",
+        "rows": 20,
+        "size_kb": 17.5,
+        "format": "json"
+      },
+      {
+        "file": "disruption_scenarios_summary.csv",
+        "rows": 20,
+        "size_kb": 3.3,
+        "format": "csv"
+      },
+      {
+        "file": "india_demand_indicators.csv",
+        "rows": 84,
+        "size_kb": 2.5,
+        "format": "csv"
+      },
+      {
+        "file": "supplier_profiles.csv",
+        "rows": 38,
+        "size_kb": 5.2,
+        "format": "csv"
+      },
+      {
+        "file": "supplier_profiles.json",
+        "rows": 38,
+        "size_kb": 23.0,
+        "format": "json"
+      }
+    ],
+    "commodity_prices": [
+      {
+        "file": "commodity_prices/acrylic_resin_mma_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.6,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/brent_crude_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.5,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/calcium_carbonate_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.4,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/naphtha_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.5,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/pigment_blue15_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.5,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/solvents_mto_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.5,
+        "format": "csv"
+      },
+      {
+        "file": "commodity_prices/tio2_price_index.csv",
+        "rows": 84,
+        "size_kb": 2.1,
+        "format": "csv"
+      }
+    ],
+    "exchange_rates": [
+      {
+        "file": "exchange_rates/usd_inr_monthly.csv",
+        "rows": 84,
+        "size_kb": 1.5,
+        "format": "csv"
+      }
+    ],
+    "expert_baseline": [
+      {
+        "file": "expert_baseline/expert_scoring_matrix.csv",
+        "rows": 360,
+        "size_kb": 26.5,
+        "format": "csv"
+      },
+      {
+        "file": "expert_baseline/expert_scoring_matrix.json",
+        "rows": 5,
+        "size_kb": 25.4,
+        "format": "json"
+      }
+    ],
+    "shipping": [
+      {
+        "file": "shipping/baltic_dry_index.csv",
+        "rows": 84,
+        "size_kb": 1.4,
+        "format": "csv"
+      },
+      {
+        "file": "shipping/container_freight_asia_india.csv",
+        "rows": 84,
+        "size_kb": 3.0,
+        "format": "csv"
+      }
+    ]
+  },
+  "summary": {
+    "total_files": 17,
+    "total_data_rows": 1405
+  }
+}

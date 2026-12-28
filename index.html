@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birla Opus — Sourcing Strategy Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="theme-vars">
+    :root {
+      color-scheme: light;
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #64748b;
+      --chart-4: #ea580c;
+    }
+    html.dark {
+      color-scheme: dark;
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #0f172a;
+      --secondary: #1e293b;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #94a3b8;
+      --chart-4: #fb923c;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("birla-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .bar-transition { transition: width 350ms ease, height 350ms ease; }
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
+          <span>Birla Opus</span>
+          <span>•</span>
+          <span>Q4 2026 Portfolio Snapshot</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)] mt-1">
+          Procurement Strategy Model Results
+        </h1>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] tabular-nums">
+          <span class="w-2 h-2 rounded-full" style="background: var(--success);"></span>
+          CV Accuracy 96.25%
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] tabular-nums">
+          20 SKUs • 560 Quarters
+        </span>
+        <button id="theme-toggle" type="button"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer transition-colors">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-1 border-b border-[var(--border)] overflow-x-auto whitespace-nowrap tab-scroll" role="tablist">
+      <button data-tab="overview" role="tab" aria-selected="true"
+        class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        Portfolio Overview
+      </button>
+      <button data-tab="skus" role="tab" aria-selected="false"
+        class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        SKU Recommendations (20)
+      </button>
+      <button data-tab="model" role="tab" aria-selected="false"
+        class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        Model Performance
+      </button>
+    </nav>
+
+    <!-- TAB 1: PORTFOLIO OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-5">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Total Annual Spend</div>
+          <div class="text-2xl font-semibold tabular-nums">₹1,089.2 Cr</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Across 20 active raw materials</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Potential Annual Savings</div>
+          <div class="text-2xl font-semibold tabular-nums" style="color: var(--success);">₹3.23 Cr</div>
+          <div class="text-xs text-[var(--muted-foreground)]">From Anatase TiO₂ switch</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Working Capital Unlocked</div>
+          <div class="text-2xl font-semibold tabular-nums" style="color: var(--chart-1);">₹36.79 Cr</div>
+          <div id="kpi-wc-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Average On-Time Delivery</div>
+          <div class="text-2xl font-semibold tabular-nums">83.4%</div>
+          <div class="text-xs tabular-nums" style="color: var(--success);">+0.8 pp vs current 82.6%</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Portfolio Health</div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-2xl font-semibold tabular-nums">12</span>
+            <span class="text-xs text-[var(--muted-foreground)]">optimal</span>
+            <span class="text-2xl font-semibold tabular-nums" style="color: var(--error);">8</span>
+            <span class="text-xs text-[var(--muted-foreground)]">switch</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">0 on watchlist</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Strategy Split: Current vs Recommended -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Strategy Split: Current vs Recommended</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Number of SKUs assigned to each sourcing strategy</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-3);"></span> Current
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-1);"></span> Recommended
+              </span>
+            </div>
+          </div>
+          <div id="chart-strategy-split" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Portfolio Health & Spend Split -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 min-w-0">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Portfolio Health Breakdown</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Model confidence threshold ≥ 55%</p>
+          </div>
+          <div id="chart-health-donut" class="flex items-center justify-center"></div>
+          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">Recommended Spend Split</div>
+            <div id="spend-split-bars" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2: Impact of the 8 Switch-Needed SKUs -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Lead Time Impact (Switch-Needed SKUs)</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Days from order to delivery — Current vs Recommended</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-4);"></span> Current
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--success);"></span> Recommended
+              </span>
+            </div>
+          </div>
+          <div id="chart-lead-time" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Working Capital Shift (Top Impact SKUs)</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Change in locked working capital (₹ Crores, positive = freed)</p>
+            </div>
+          </div>
+          <div id="chart-wc-delta" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SKU RECOMMENDATIONS -->
+    <section id="tab-skus" class="tab-panel hidden space-y-4">
+      <!-- Filter Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-col md:flex-row md:items-center gap-3 justify-between">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="sku-search" type="text" placeholder="Search SKU or category..."
+            class="w-full sm:w-60 px-3 py-1.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <div class="flex items-center gap-1 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)] overflow-x-auto" id="filter-strategy">
+            <button data-val="All" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">All</button>
+            <button data-val="Local" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">Local (14)</button>
+            <button data-val="Mix" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">Mix (5)</button>
+            <button data-val="Global" class="filter-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">Global (1)</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]" id="filter-health">
+            <button data-val="All" class="health-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">All Health</button>
+            <button data-val="Switch Needed" class="health-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">Switch (8)</button>
+            <button data-val="Optimal" class="health-pill px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer">Optimal (12)</button>
+          </div>
+          <span id="sku-count-label" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+      </div>
+
+      <!-- Detail Comparison Drawer/Card -->
+      <div id="sku-detail" class="hidden bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+              <span id="detail-id" class="font-mono font-semibold text-[var(--foreground)]"></span>
+              <span>•</span>
+              <span id="detail-cat"></span>
+            </div>
+            <h3 id="detail-name" class="text-base sm:text-lg font-semibold mt-0.5"></h3>
+          </div>
+          <button id="detail-close" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] cursor-pointer">
+            Close
+          </button>
+        </div>
+        <div id="detail-body" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider bg-[var(--background)]">
+                <th class="py-3 px-4 cursor-pointer select-none sort-th" data-sort="sku_id">SKU</th>
+                <th class="py-3 px-3 cursor-pointer select-none sort-th" data-sort="sku_name">Material</th>
+                <th class="py-3 px-3">Strategy</th>
+                <th class="py-3 px-3 cursor-pointer select-none sort-th" data-sort="model_confidence">Conf.</th>
+                <th class="py-3 px-3 cursor-pointer select-none sort-th" data-sort="health_flag">Health</th>
+                <th class="py-3 px-3 text-right cursor-pointer select-none sort-th" data-sort="otd_delta">OTD %</th>
+                <th class="py-3 px-3 text-right cursor-pointer select-none sort-th" data-sort="lt_delta">Lead Time</th>
+                <th class="py-3 px-3 text-right cursor-pointer select-none sort-th" data-sort="wc_delta">WC Δ (₹ L)</th>
+                <th class="py-3 px-4">Recommended Move</th>
+              </tr>
+            </thead>
+            <tbody id="sku-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODEL PERFORMANCE -->
+    <section id="tab-model" class="tab-panel hidden space-y-5">
+      <!-- Classifier Summary KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Mean CV Accuracy</div>
+          <div class="text-2xl font-semibold tabular-nums">96.25%</div>
+          <div class="text-xs text-[var(--muted-foreground)] tabular-nums">± 2.13% across 5 folds</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Mean Precision</div>
+          <div class="text-2xl font-semibold tabular-nums">96.68%</div>
+          <div class="text-xs text-[var(--muted-foreground)] tabular-nums">± 1.81% weighted</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Mean Recall</div>
+          <div class="text-2xl font-semibold tabular-nums">96.25%</div>
+          <div class="text-xs text-[var(--muted-foreground)] tabular-nums">± 2.13% weighted</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Mean F1-Score</div>
+          <div class="text-2xl font-semibold tabular-nums">96.36%</div>
+          <div class="text-xs text-[var(--muted-foreground)] tabular-nums">± 2.02% weighted</div>
+        </div>
+      </div>
+
+      <!-- Fold CV + Confusion Matrix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">5-Fold Stratified Cross-Validation</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Random Forest Classifier (200 trees, balanced weights)</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-1);"></span> Accuracy
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm" style="background: var(--chart-2);"></span> F1
+              </span>
+            </div>
+          </div>
+          <div id="chart-folds" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm font-semibold">Confusion Matrix (Out-of-Fold, n = 560)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Rows = Actual strategy, Columns = Predicted strategy</p>
+          </div>
+          <div id="chart-cm" class="overflow-x-auto"></div>
+          <div id="cm-summary" class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Feature Importance + KPI Regressors -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm font-semibold">Top 15 Feature Importances</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Gini importance from final Random Forest classifier</p>
+          </div>
+          <div id="chart-features" class="space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div>
+            <h2 class="text-sm font-semibold">KPI Regressors (Gradient Boosting)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">5-fold cross-validated R² and MAE</p>
+          </div>
+          <div id="chart-regressors" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>Generated from <code>dashboard_output.json</code> &amp; <code>model_results.json</code></span>
+      <a href="https://github.com/Gaurank-jain/Birla-Opus-Live-Project" target="_blank" rel="noopener"
+        class="underline hover:text-[var(--foreground)]">View source on GitHub ↗</a>
+    </footer>
+  </div>
+
+  <script>
+    const PORTFOLIO = {
+      total_spend_cr: 1089.2,
+      potential_savings_cr: 3.23,
+      working_capital_unlocked_cr: 36.79,
+      avg_otd_current_pct: 82.6,
+      avg_otd_recommended_pct: 83.4,
+      portfolio_health: { green: 12, yellow: 0, red: 8 },
+      strategy_split: { Local: 14, Global: 1, Mix: 5 },
+      spend_by_rec_strategy: { Local: 557.5, Mix: 421.6, Global: 110.1 }
+    };
+
+    const SKUS = [
+      { sku_id: "SKU-001", sku_name: "Rutile TiO₂ (R-902+)", category: "Pigments & Opacifiers", current_strategy: "Global", recommended_strategy: "Mix", model_confidence: 0.972, health_flag: "Switch Needed", recommended_move: "Move to Mix (50/50)", current_kpis: { unit_cost_inr: 295864.04, otd_pct: 77.2, lead_time_days: 37, wc_lakhs: 6689.74 }, recommended_kpis: { unit_cost_inr: 339206.24, otd_pct: 72.9, lead_time_days: 25, wc_lakhs: 3378.19 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-002", sku_name: "Anatase TiO₂ (Economy)", category: "Pigments & Opacifiers", current_strategy: "Mix", recommended_strategy: "Global", model_confidence: 0.935, health_flag: "Switch Needed", recommended_move: "Switch to Global", current_kpis: { unit_cost_inr: 304804.4, otd_pct: 73.9, lead_time_days: 26, wc_lakhs: 1166.62 }, recommended_kpis: { unit_cost_inr: 295864.04, otd_pct: 80.1, lead_time_days: 40, wc_lakhs: 2382.93 }, savings_pct: 2.93, annual_savings_cr: 3.23 },
+      { sku_id: "SKU-003", sku_name: "Pure Acrylic Emulsion (Ext)", category: "Binders & Resins", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 104219.71, otd_pct: 88.5, lead_time_days: 12, wc_lakhs: 1268.41 }, recommended_kpis: { unit_cost_inr: 104219.71, otd_pct: 88.5, lead_time_days: 12, wc_lakhs: 1268.41 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-004", sku_name: "Styrene-Acrylic Copolymer", category: "Binders & Resins", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 111457.19, otd_pct: 89.2, lead_time_days: 11, wc_lakhs: 526.39 }, recommended_kpis: { unit_cost_inr: 111457.19, otd_pct: 89.2, lead_time_days: 11, wc_lakhs: 526.39 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-005", sku_name: "Alkyd Resin (Long Oil)", category: "Binders & Resins", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 37794.88, otd_pct: 85.8, lead_time_days: 14, wc_lakhs: 131.87 }, recommended_kpis: { unit_cost_inr: 37794.88, otd_pct: 85.8, lead_time_days: 14, wc_lakhs: 131.87 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-006", sku_name: "Calcium Carbonate (CaCO₃ Extender)", category: "Extenders & Fillers", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 4687.98, otd_pct: 81.6, lead_time_days: 6, wc_lakhs: 46.49 }, recommended_kpis: { unit_cost_inr: 4687.98, otd_pct: 81.6, lead_time_days: 6, wc_lakhs: 46.49 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-007", sku_name: "Calcined Kaolin Clay", category: "Extenders & Fillers", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 5066.05, otd_pct: 70.0, lead_time_days: 10, wc_lakhs: 24.65 }, recommended_kpis: { unit_cost_inr: 5066.05, otd_pct: 70.0, lead_time_days: 10, wc_lakhs: 24.65 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-008", sku_name: "Talc (Micronized)", category: "Extenders & Fillers", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 4309.92, otd_pct: 81.9, lead_time_days: 5, wc_lakhs: 4.85 }, recommended_kpis: { unit_cost_inr: 4309.92, otd_pct: 81.9, lead_time_days: 5, wc_lakhs: 4.85 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-009", sku_name: "Mineral Turpentine Oil (MTO)", category: "Solvents & Thinners", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 53755.43, otd_pct: 79.6, lead_time_days: 6, wc_lakhs: 115.89 }, recommended_kpis: { unit_cost_inr: 53755.43, otd_pct: 79.6, lead_time_days: 6, wc_lakhs: 115.89 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-010", sku_name: "Specialty Regional Hydrocarbon Solvents", category: "Solvents & Thinners", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 68687.49, otd_pct: 82.4, lead_time_days: 8, wc_lakhs: 100.64 }, recommended_kpis: { unit_cost_inr: 68687.49, otd_pct: 82.4, lead_time_days: 8, wc_lakhs: 100.64 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-011", sku_name: "Phthalo Blue 15:3 (CI 74160)", category: "Organic Pigments", current_strategy: "Mix", recommended_strategy: "Mix", model_confidence: 0.845, health_flag: "Optimal", recommended_move: "Maintain Mix", current_kpis: { unit_cost_inr: 1589.59, otd_pct: 81.7, lead_time_days: 29, wc_lakhs: 1.4 }, recommended_kpis: { unit_cost_inr: 1589.59, otd_pct: 81.7, lead_time_days: 29, wc_lakhs: 1.4 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-012", sku_name: "Iron Oxide Yellow 920", category: "Inorganic Pigments", current_strategy: "Mix", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Switch Needed", recommended_move: "Switch to Local", current_kpis: { unit_cost_inr: 1406.51, otd_pct: 87.3, lead_time_days: 33, wc_lakhs: 4.9 }, recommended_kpis: { unit_cost_inr: 1420.7, otd_pct: 86.4, lead_time_days: 3, wc_lakhs: 0.45 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-013", sku_name: "Carbon Black (Lamp)", category: "Inorganic Pigments", current_strategy: "Global", recommended_strategy: "Local", model_confidence: 0.954, health_flag: "Switch Needed", recommended_move: "Switch to Local", current_kpis: { unit_cost_inr: 1289.8, otd_pct: 75.0, lead_time_days: 60, wc_lakhs: 2.43 }, recommended_kpis: { unit_cost_inr: 1933.32, otd_pct: 85.2, lead_time_days: 2, wc_lakhs: 0.06 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-014", sku_name: "Vinyl Acetate Monomer (VAM)", category: "Monomers & Intermediates", current_strategy: "Global", recommended_strategy: "Mix", model_confidence: 0.995, health_flag: "Switch Needed", recommended_move: "Move to Mix (50/50)", current_kpis: { unit_cost_inr: 148376.58, otd_pct: 79.4, lead_time_days: 53, wc_lakhs: 2504.59 }, recommended_kpis: { unit_cost_inr: 167551.78, otd_pct: 77.9, lead_time_days: 32, wc_lakhs: 1136.53 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-015", sku_name: "Dispersing Agent (Polymeric)", category: "Additives", current_strategy: "Mix", recommended_strategy: "Local", model_confidence: 0.995, health_flag: "Switch Needed", recommended_move: "Switch to Local", current_kpis: { unit_cost_inr: 150905.58, otd_pct: 89.0, lead_time_days: 29, wc_lakhs: 69.43 }, recommended_kpis: { unit_cost_inr: 154882.07, otd_pct: 89.2, lead_time_days: 14, wc_lakhs: 34.37 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-016", sku_name: "Defoamer (Silicone-based)", category: "Additives", current_strategy: "Mix", recommended_strategy: "Mix", model_confidence: 0.999, health_flag: "Optimal", recommended_move: "Maintain Mix", current_kpis: { unit_cost_inr: 78210.8, otd_pct: 89.0, lead_time_days: 22, wc_lakhs: 19.84 }, recommended_kpis: { unit_cost_inr: 78210.8, otd_pct: 89.0, lead_time_days: 22, wc_lakhs: 19.84 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-017", sku_name: "Thickener HEC (Natrosol)", category: "Additives", current_strategy: "Global", recommended_strategy: "Local", model_confidence: 0.948, health_flag: "Switch Needed", recommended_move: "Switch to Local", current_kpis: { unit_cost_inr: 133901.62, otd_pct: 80.0, lead_time_days: 60, wc_lakhs: 167.23 }, recommended_kpis: { unit_cost_inr: 205544.43, otd_pct: 87.3, lead_time_days: 8, wc_lakhs: 15.8 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-018", sku_name: "In-Can Preservative (BIT)", category: "Additives", current_strategy: "Global", recommended_strategy: "Mix", model_confidence: 0.995, health_flag: "Switch Needed", recommended_move: "Move to Mix (50/50)", current_kpis: { unit_cost_inr: 129559.13, otd_pct: 89.4, lead_time_days: 39, wc_lakhs: 46.29 }, recommended_kpis: { unit_cost_inr: 176236.76, otd_pct: 87.6, lead_time_days: 27, wc_lakhs: 24.39 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-019", sku_name: "Corrugated Cartons & Printed Labels", category: "Secondary Packaging", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 3931.86, otd_pct: 82.8, lead_time_days: 5, wc_lakhs: 3.21 }, recommended_kpis: { unit_cost_inr: 3931.86, otd_pct: 82.8, lead_time_days: 5, wc_lakhs: 3.21 }, savings_pct: 0, annual_savings_cr: 0 },
+      { sku_id: "SKU-020", sku_name: "HDPE Containers (1L–20L)", category: "Primary Packaging", current_strategy: "Local", recommended_strategy: "Local", model_confidence: 1.0, health_flag: "Optimal", recommended_move: "Stay Local", current_kpis: { unit_cost_inr: 82507.27, otd_pct: 88.3, lead_time_days: 10, wc_lakhs: 183.94 }, recommended_kpis: { unit_cost_inr: 82507.27, otd_pct: 88.3, lead_time_days: 10, wc_lakhs: 183.94 }, savings_pct: 0, annual_savings_cr: 0 }
+    ];
+
+    const MODEL = {
+      folds: [
+        { fold: 1, accuracy: 0.9286, precision: 0.9397, recall: 0.9286, f1: 0.9318 },
+        { fold: 2, accuracy: 0.9732, precision: 0.9792, recall: 0.9732, f1: 0.9747 },
+        { fold: 3, accuracy: 0.9821, precision: 0.9826, recall: 0.9821, f1: 0.9819 },
+        { fold: 4, accuracy: 0.9732, precision: 0.9756, recall: 0.9732, f1: 0.9738 },
+        { fold: 5, accuracy: 0.9554, precision: 0.9569, recall: 0.9554, f1: 0.9557 }
+      ],
+      classes: ["Global", "Local", "Mix"],
+      cm: [
+        [20, 0, 0],
+        [2, 389, 8],
+        [5, 6, 130]
+      ],
+      features: [
+        ["import_share_pct", 0.1359],
+        ["cost_dom_mult", 0.1262],
+        ["avg_lead_imported_days", 0.0605],
+        ["quality_weight", 0.0584],
+        ["n_imported_suppliers", 0.0576],
+        ["commodity_price_usd", 0.0542],
+        ["risk_global", 0.0514],
+        ["avg_otif_domestic", 0.0440],
+        ["imported_landed_cost_inr", 0.0418],
+        ["annual_volume_tons", 0.0401],
+        ["avg_quality_domestic", 0.0385],
+        ["supplier_conc_imported", 0.0353],
+        ["risk_mix", 0.0304],
+        ["mix_landed_cost_inr", 0.0260],
+        ["cost_imp_mult", 0.0238]
+      ],
+      regressors: [
+        { name: "Working Capital (₹ Lakhs)", mae: "66.55", r2: 0.9396 },
+        { name: "On-Time Delivery %", mae: "1.85 pp", r2: 0.8267 },
+        { name: "Lead Time (days)", mae: "2.31 d", r2: 0.8144 },
+        { name: "Savings %", mae: "0.05 pp", r2: 0.6035 }
+      ]
+    };
+
+    // Derived values
+    const wcCurCr = SKUS.reduce((s, r) => s + r.current_kpis.wc_lakhs, 0) / 100;
+    const wcRecCr = SKUS.reduce((s, r) => s + r.recommended_kpis.wc_lakhs, 0) / 100;
+    document.getElementById("kpi-wc-sub").textContent = `₹${wcCurCr.toFixed(1)} Cr → ₹${wcRecCr.toFixed(1)} Cr`;
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    function setTab(name) {
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === name;
+        b.setAttribute("aria-selected", active);
+        b.style.borderBottomColor = active ? "var(--primary)" : "transparent";
+        b.style.color = active ? "var(--foreground)" : "var(--muted-foreground)";
+      });
+      tabPanels.forEach(p => p.classList.toggle("hidden", p.id !== `tab-${name}`));
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    setTab("overview");
+
+    // Helper: strategy pill
+    function stratBadge(s) {
+      const colorVar = s === "Local" ? "var(--chart-2)" : s === "Mix" ? "var(--chart-1)" : "var(--chart-4)";
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium" style="background: color-mix(in srgb, ${colorVar} 15%, transparent); color: ${colorVar};">${s}</span>`;
+    }
+
+    function fmtInr(v) {
+      return "₹" + Number(v).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    }
+
+    // --- CHART 1: Strategy Split Grouped Bar Chart (SVG) ---
+    function renderStrategySplit() {
+      const strategies = ["Local", "Mix", "Global"];
+      const curr = strategies.map(s => SKUS.filter(r => r.current_strategy === s).length);
+      const rec = strategies.map(s => PORTFOLIO.strategy_split[s]);
+      const W = 540, H = 220, padL = 36, padR = 20, padT = 20, padB = 42;
+      const maxVal = 16;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const groupW = chartW / strategies.length;
+      const barW = 40;
+
+      let grid = "";
+      for (let v = 0; v <= maxVal; v += 4) {
+        const y = padT + chartH - (v / maxVal) * chartH;
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${v}</text>`;
+      }
+
+      let bars = "";
+      strategies.forEach((s, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        const h1 = (curr[i] / maxVal) * chartH;
+        const h2 = (rec[i] / maxVal) * chartH;
+        const y1 = padT + chartH - h1;
+        const y2 = padT + chartH - h2;
+        const diff = rec[i] - curr[i];
+        const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
+        const diffColor = diff > 0 ? "var(--success)" : diff < 0 ? "var(--warning)" : "var(--muted-foreground)";
+
+        bars += `
+          <rect x="${cx - barW - 4}" y="${y1}" width="${barW}" height="${h1}" rx="6" fill="var(--chart-3)" opacity="0.85" />
+          <text x="${cx - barW / 2 - 4}" y="${y1 - 6}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${curr[i]}</text>
+          <rect x="${cx + 4}" y="${y2}" width="${barW}" height="${h2}" rx="6" fill="var(--chart-1)" />
+          <text x="${cx + barW / 2 + 4}" y="${y2 - 6}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${rec[i]}</text>
+          <text x="${cx}" y="${H - 18}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${s}</text>
+          <text x="${cx}" y="${H - 4}" text-anchor="middle" fill="${diffColor}" font-size="12">${diffStr} SKUs</text>
+        `;
+      });
+
+      document.getElementById("chart-strategy-split").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[250px]" role="img" aria-label="Current vs Recommended Strategy Split">
+          ${grid}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    // --- CHART 2: Health Donut + Spend Bars ---
+    function renderHealthDonut() {
+      const green = PORTFOLIO.portfolio_health.green;
+      const red = PORTFOLIO.portfolio_health.red;
+      const total = green + red;
+      const r = 52, cx = 75, cy = 70, sw = 18;
+      const circ = 2 * Math.PI * r;
+      const gLen = (green / total) * circ;
+      const rLen = (red / total) * circ;
+
+      document.getElementById("chart-health-donut").innerHTML = `
+        <div class="flex items-center gap-5 flex-wrap justify-center">
+          <svg width="150" height="140" viewBox="0 0 150 140" role="img" aria-label="Portfolio health donut">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--error)" stroke-width="${sw}"
+              stroke-dasharray="${rLen} ${circ}" transform="rotate(-90 ${cx} ${cy})" />
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--success)" stroke-width="${sw}"
+              stroke-dasharray="${gLen} ${circ}" stroke-dashoffset="${-rLen}" transform="rotate(-90 ${cx} ${cy})" />
+            <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--foreground)" font-size="22" font-weight="700">${total}</text>
+            <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">SKUs</text>
+          </svg>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--success);"></span>
+              <span class="font-medium">Optimal</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums ml-auto pl-2">${green} (60%)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--error);"></span>
+              <span class="font-medium">Switch Needed</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums ml-auto pl-2">${red} (40%)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background: var(--warning);"></span>
+              <span class="font-medium">Watchlist</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums ml-auto pl-2">0 (0%)</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const spendRows = [
+        { label: "Local", val: 557.5, color: "var(--chart-2)" },
+        { label: "Mix", val: 421.6, color: "var(--chart-1)" },
+        { label: "Global", val: 110.1, color: "var(--chart-4)" }
+      ];
+      document.getElementById("spend-split-bars").innerHTML = spendRows.map(row => {
+        const pct = (row.val / PORTFOLIO.total_spend_cr * 100).toFixed(1);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-medium">${row.label}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">₹${row.val.toFixed(1)} Cr (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 60%, transparent);">
+              <div class="h-full rounded-full bar-transition" style="width: ${pct}%; background: ${row.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- CHART 3: Lead Time Impact (Switch-Needed) ---
+    function renderSwitchCharts() {
+      const switched = SKUS.filter(r => r.health_flag === "Switch Needed");
+      const maxLt = Math.max(...switched.flatMap(r => [r.current_kpis.lead_time_days, r.recommended_kpis.lead_time_days]));
+
+      document.getElementById("chart-lead-time").innerHTML = switched
+        .sort((a, b) => (a.recommended_kpis.lead_time_days - a.current_kpis.lead_time_days) - (b.recommended_kpis.lead_time_days - b.current_kpis.lead_time_days))
+        .map(r => {
+          const cur = r.current_kpis.lead_time_days;
+          const rec = r.recommended_kpis.lead_time_days;
+          const delta = rec - cur;
+          const deltaColor = delta < 0 ? "var(--success)" : "var(--warning)";
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium truncate">${r.sku_id} · ${r.sku_name}</span>
+                <span class="tabular-nums shrink-0 font-medium" style="color: ${deltaColor};">${cur}d → ${rec}d (${delta > 0 ? "+" : ""}${delta}d)</span>
+              </div>
+              <div class="space-y-1">
+                <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 50%, transparent);">
+                  <div class="h-full rounded-full" style="width: ${(cur / maxLt * 100).toFixed(1)}%; background: var(--chart-4);"></div>
+                </div>
+                <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 50%, transparent);">
+                  <div class="h-full rounded-full" style="width: ${(rec / maxLt * 100).toFixed(1)}%; background: var(--success);"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      const wcDeltas = switched
+        .map(r => ({
+          id: r.sku_id,
+          name: r.sku_name,
+          freedCr: (r.current_kpis.wc_lakhs - r.recommended_kpis.wc_lakhs) / 100
+        }))
+        .sort((a, b) => b.freedCr - a.freedCr);
+      const maxAbs = Math.max(...wcDeltas.map(d => Math.abs(d.freedCr)));
+
+      document.getElementById("chart-wc-delta").innerHTML = wcDeltas.map(d => {
+        const pct = (Math.abs(d.freedCr) / maxAbs * 50).toFixed(1);
+        const pos = d.freedCr >= 0;
+        const color = pos ? "var(--success)" : "var(--error)";
+        const label = (pos ? "+" : "") + "₹" + d.freedCr.toFixed(2) + " Cr";
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium truncate">${d.id} · ${d.name}</span>
+              <span class="tabular-nums shrink-0 font-semibold" style="color: ${color};">${label}</span>
+            </div>
+            <div class="relative h-2.5 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 50%, transparent);">
+              <div class="absolute top-0 bottom-0 w-px bg-[var(--muted-foreground)]" style="left: 50%; opacity: 0.5;"></div>
+              <div class="absolute top-0 bottom-0 rounded-full" style="background: ${color}; width: ${pct}%; left: ${pos ? "50%" : (50 - Number(pct)) + "%"};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- TAB 2: SKU TABLE ---
+    let filterStrategy = "All";
+    let filterHealth = "All";
+    let searchTerm = "";
+    let sortKey = "health_flag";
+    let sortDir = 1; // 1 asc, -1 desc (Switch Needed first when asc? 'O' < 'S' so -1 puts Switch first)
+    sortDir = -1;
+
+    function updateFilterPills() {
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        const active = btn.dataset.val === filterStrategy;
+        btn.style.background = active ? "var(--primary)" : "transparent";
+        btn.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+      });
+      document.querySelectorAll(".health-pill").forEach(btn => {
+        const active = btn.dataset.val === filterHealth;
+        btn.style.background = active ? "var(--primary)" : "transparent";
+        btn.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+      });
+    }
+
+    function showDetail(sku) {
+      const box = document.getElementById("sku-detail");
+      document.getElementById("detail-id").textContent = sku.sku_id;
+      document.getElementById("detail-cat").textContent = sku.category;
+      document.getElementById("detail-name").textContent = sku.sku_name;
+      const unit = sku.category.includes("Packaging") ? "unit" : "kg";
+      const items = [
+        {
+          label: "Unit Landed Cost",
+          cur: `${fmtInr(sku.current_kpis.unit_cost_inr)}/${unit}`,
+          rec: `${fmtInr(sku.recommended_kpis.unit_cost_inr)}/${unit}`,
+          diff: sku.recommended_kpis.unit_cost_inr - sku.current_kpis.unit_cost_inr,
+          good: sku.recommended_kpis.unit_cost_inr <= sku.current_kpis.unit_cost_inr,
+          diffText: sku.recommended_kpis.unit_cost_inr === sku.current_kpis.unit_cost_inr ? "No change" : (sku.recommended_kpis.unit_cost_inr < sku.current_kpis.unit_cost_inr ? `Saves ${sku.savings_pct.toFixed(2)}% (₹${sku.annual_savings_cr.toFixed(2)} Cr/yr)` : `+${(((sku.recommended_kpis.unit_cost_inr - sku.current_kpis.unit_cost_inr) / sku.current_kpis.unit_cost_inr) * 100).toFixed(1)}%`)
+        },
+        {
+          label: "On-Time Delivery",
+          cur: `${sku.current_kpis.otd_pct.toFixed(1)}%`,
+          rec: `${sku.recommended_kpis.otd_pct.toFixed(1)}%`,
+          good: sku.recommended_kpis.otd_pct >= sku.current_kpis.otd_pct,
+          diffText: `${(sku.recommended_kpis.otd_pct - sku.current_kpis.otd_pct) >= 0 ? "+" : ""}${(sku.recommended_kpis.otd_pct - sku.current_kpis.otd_pct).toFixed(1)} pp`
+        },
+        {
+          label: "Lead Time",
+          cur: `${sku.current_kpis.lead_time_days} days`,
+          rec: `${sku.recommended_kpis.lead_time_days} days`,
+          good: sku.recommended_kpis.lead_time_days <= sku.current_kpis.lead_time_days,
+          diffText: `${(sku.recommended_kpis.lead_time_days - sku.current_kpis.lead_time_days) > 0 ? "+" : ""}${sku.recommended_kpis.lead_time_days - sku.current_kpis.lead_time_days} days`
+        },
+        {
+          label: "Working Capital",
+          cur: `₹${sku.current_kpis.wc_lakhs.toFixed(2)} L`,
+          rec: `₹${sku.recommended_kpis.wc_lakhs.toFixed(2)} L`,
+          good: sku.recommended_kpis.wc_lakhs <= sku.current_kpis.wc_lakhs,
+          diffText: `${(sku.recommended_kpis.wc_lakhs - sku.current_kpis.wc_lakhs) > 0 ? "+" : ""}₹${(sku.recommended_kpis.wc_lakhs - sku.current_kpis.wc_lakhs).toFixed(2)} L`
+        }
+      ];
+      document.getElementById("detail-body").innerHTML = items.map(it => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">${it.label}</div>
+          <div class="flex items-baseline gap-1.5 text-sm font-semibold tabular-nums flex-wrap">
+            <span class="text-[var(--muted-foreground)] font-normal">${it.cur}</span>
+            <span class="text-[var(--muted-foreground)]">→</span>
+            <span>${it.rec}</span>
+          </div>
+          <div class="text-xs font-medium tabular-nums" style="color: ${it.good ? "var(--success)" : "var(--warning)"};">${it.diffText}</div>
+        </div>
+      `).join("");
+      box.classList.remove("hidden");
+    }
+
+    document.getElementById("detail-close").addEventListener("click", () => {
+      document.getElementById("sku-detail").classList.add("hidden");
+    });
+
+    function renderSkuTable() {
+      let rows = SKUS.map(r => ({
+        ...r,
+        otd_delta: r.recommended_kpis.otd_pct - r.current_kpis.otd_pct,
+        lt_delta: r.recommended_kpis.lead_time_days - r.current_kpis.lead_time_days,
+        wc_delta: r.recommended_kpis.wc_lakhs - r.current_kpis.wc_lakhs
+      }));
+
+      if (filterStrategy !== "All") rows = rows.filter(r => r.recommended_strategy === filterStrategy);
+      if (filterHealth !== "All") rows = rows.filter(r => r.health_flag === filterHealth);
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        rows = rows.filter(r =>
+          r.sku_id.toLowerCase().includes(q) ||
+          r.sku_name.toLowerCase().includes(q) ||
+          r.category.toLowerCase().includes(q) ||
+          r.recommended_move.toLowerCase().includes(q)
+        );
+      }
+
+      rows.sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (typeof av === "number" && typeof bv === "number") return (av - bv) * sortDir;
+        return String(av).localeCompare(String(bv)) * sortDir;
+      });
+
+      document.getElementById("sku-count-label").textContent = `${rows.length} of ${SKUS.length} SKUs`;
+
+      const tbody = document.getElementById("sku-tbody");
+      tbody.innerHTML = rows.map(r => {
+        const isSwitch = r.health_flag === "Switch Needed";
+        const healthColor = isSwitch ? "var(--error)" : "var(--success)";
+        const otdColor = r.otd_delta > 0.05 ? "var(--success)" : r.otd_delta < -0.05 ? "var(--warning)" : "var(--muted-foreground)";
+        const ltColor = r.lt_delta < 0 ? "var(--success)" : r.lt_delta > 0 ? "var(--warning)" : "var(--muted-foreground)";
+        const wcColor = r.wc_delta < -0.01 ? "var(--success)" : r.wc_delta > 0.01 ? "var(--warning)" : "var(--muted-foreground)";
+        return `
+          <tr class="hover:bg-[var(--background)] transition-colors cursor-pointer sku-row" data-id="${r.sku_id}">
+            <td class="py-3 px-4 font-mono text-xs font-medium">${r.sku_id}</td>
+            <td class="py-3 px-3">
+              <div class="font-medium text-[var(--foreground)]">${r.sku_name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${r.category}</div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5 text-xs">
+                ${stratBadge(r.current_strategy)}
+                <span class="text-[var(--muted-foreground)]">→</span>
+                ${stratBadge(r.recommended_strategy)}
+              </div>
+            </td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2 text-xs tabular-nums">
+                <div class="w-12 h-1.5 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 60%, transparent);">
+                  <div class="h-full rounded-full" style="width: ${(r.model_confidence * 100).toFixed(0)}%; background: var(--primary);"></div>
+                </div>
+                <span>${(r.model_confidence * 100).toFixed(1)}%</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium"
+                style="background: color-mix(in srgb, ${healthColor} 14%, transparent); color: ${healthColor};">
+                <span class="w-1.5 h-1.5 rounded-full" style="background: ${healthColor};"></span>
+                ${r.health_flag}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right tabular-nums text-xs">
+              <div class="font-medium">${r.recommended_kpis.otd_pct.toFixed(1)}%</div>
+              <div style="color: ${otdColor};">${r.otd_delta === 0 ? "—" : (r.otd_delta > 0 ? "+" : "") + r.otd_delta.toFixed(1) + " pp"}</div>
+            </td>
+            <td class="py-3 px-3 text-right tabular-nums text-xs">
+              <div class="font-medium">${r.recommended_kpis.lead_time_days}d</div>
+              <div style="color: ${ltColor};">${r.lt_delta === 0 ? "—" : (r.lt_delta > 0 ? "+" : "") + r.lt_delta + "d"}</div>
+            </td>
+            <td class="py-3 px-3 text-right tabular-nums text-xs font-medium" style="color: ${wcColor};">
+              ${r.wc_delta === 0 ? "—" : (r.wc_delta > 0 ? "+" : "") + r.wc_delta.toFixed(1)}
+            </td>
+            <td class="py-3 px-4 text-xs font-medium whitespace-nowrap">${r.recommended_move}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".sku-row").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const sku = SKUS.find(s => s.sku_id === tr.dataset.id);
+          if (sku) showDetail(sku);
+        });
+      });
+    }
+
+    document.getElementById("sku-search").addEventListener("input", e => {
+      searchTerm = e.target.value.trim();
+      renderSkuTable();
+    });
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => { filterStrategy = btn.dataset.val; updateFilterPills(); renderSkuTable(); });
+    });
+    document.querySelectorAll(".health-pill").forEach(btn => {
+      btn.addEventListener("click", () => { filterHealth = btn.dataset.val; updateFilterPills(); renderSkuTable(); });
+    });
+    document.querySelectorAll(".sort-th").forEach(th => {
+      th.addEventListener("click", () => {
+        if (sortKey === th.dataset.sort) sortDir *= -1;
+        else { sortKey = th.dataset.sort; sortDir = 1; }
+        renderSkuTable();
+      });
+    });
+
+    // --- TAB 3: MODEL PERFORMANCE ---
+    function renderFolds() {
+      const W = 500, H = 220, padL = 42, padR = 16, padT = 20, padB = 34;
+      const minV = 0.88, maxV = 1.0;
+      const chartW = W - padL - padR, chartH = H - padT - padB;
+      const groupW = chartW / MODEL.folds.length;
+      const barW = 24;
+
+      let grid = "";
+      [0.88, 0.92, 0.96, 1.0].forEach(v => {
+        const y = padT + chartH - ((v - minV) / (maxV - minV)) * chartH;
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${Math.round(v * 100)}%</text>`;
+      });
+
+      let bars = "";
+      MODEL.folds.forEach((f, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        const h1 = ((f.accuracy - minV) / (maxV - minV)) * chartH;
+        const h2 = ((f.f1 - minV) / (maxV - minV)) * chartH;
+        const y1 = padT + chartH - h1;
+        const y2 = padT + chartH - h2;
+        bars += `
+          <rect x="${cx - barW - 2}" y="${y1}" width="${barW}" height="${h1}" rx="4" fill="var(--chart-1)" />
+          <rect x="${cx + 2}" y="${y2}" width="${barW}" height="${h2}" rx="4" fill="var(--chart-2)" />
+          <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Fold ${f.fold}</text>
+          <text x="${cx}" y="${Math.min(y1, y2) - 6}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${(f.accuracy * 100).toFixed(1)}%</text>
+        `;
+      });
+
+      document.getElementById("chart-folds").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto max-h-[240px]" role="img" aria-label="5-fold cross validation metrics">
+          ${grid}
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function renderCM() {
+      const classes = MODEL.classes;
+      const cm = MODEL.cm;
+      let html = `<table class="w-full text-center border-separate border-spacing-1.5 min-w-[280px]">`;
+      html += `<thead><tr><th class="text-xs text-[var(--muted-foreground)] font-medium p-2 text-left">Actual \\ Pred</th>`;
+      classes.forEach(c => { html += `<th class="text-xs font-semibold p-2">${c}</th>`; });
+      html += `</tr></thead><tbody>`;
+
+      cm.forEach((row, i) => {
+        const rowSum = row.reduce((a, b) => a + b, 0);
+        html += `<tr><td class="text-xs font-semibold p-2 text-left">${classes[i]}</td>`;
+        row.forEach((val, j) => {
+          const pct = rowSum ? val / rowSum : 0;
+          const isDiag = i === j;
+          const bg = val === 0
+            ? "color-mix(in srgb, var(--border) 25%, transparent)"
+            : isDiag
+              ? `color-mix(in srgb, var(--success) ${Math.round(18 + pct * 42)}%, transparent)`
+              : `color-mix(in srgb, var(--error) ${Math.round(14 + pct * 45)}%, transparent)`;
+          html += `<td class="rounded-lg p-3 tabular-nums" style="background: ${bg};">
+            <div class="text-base font-semibold">${val}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${(pct * 100).toFixed(1)}%</div>
+          </td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody></table>`;
+      document.getElementById("chart-cm").innerHTML = html;
+
+      document.getElementById("cm-summary").innerHTML = classes.map((c, i) => {
+        const tp = cm[i][i];
+        const actual = cm[i].reduce((a, b) => a + b, 0);
+        const pred = cm.reduce((a, r) => a + r[i], 0);
+        const p = tp / pred * 100;
+        const r = tp / actual * 100;
+        return `
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-2">
+            <div class="font-semibold">${c}</div>
+            <div class="text-[var(--muted-foreground)] tabular-nums mt-0.5">P ${p.toFixed(1)}% • R ${r.toFixed(1)}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderFeatures() {
+      const maxImp = MODEL.features[0][1];
+      document.getElementById("chart-features").innerHTML = MODEL.features.map(([name, val], i) => {
+        const pct = (val / maxImp * 100).toFixed(1);
+        const color = i < 2 ? "var(--chart-1)" : i < 7 ? "var(--chart-2)" : "var(--chart-3)";
+        return `
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-6 sm:col-span-5 font-mono truncate text-[var(--foreground)]" title="${name}">${name}</div>
+            <div class="col-span-4 sm:col-span-5 h-2.5 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 55%, transparent);">
+              <div class="h-full rounded-full bar-transition" style="width: ${pct}%; background: ${color};"></div>
+            </div>
+            <div class="col-span-2 text-right tabular-nums text-[var(--muted-foreground)]">${(val * 100).toFixed(2)}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRegressors() {
+      document.getElementById("chart-regressors").innerHTML = MODEL.regressors.map(reg => {
+        const color = reg.r2 >= 0.9 ? "var(--success)" : reg.r2 >= 0.75 ? "var(--chart-1)" : "var(--warning)";
+        return `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-xs font-semibold">${reg.name}</div>
+              <span class="text-xs font-semibold tabular-nums shrink-0" style="color: ${color};">R² ${reg.r2.toFixed(4)}</span>
+            </div>
+            <div class="h-2 rounded-full overflow-hidden" style="background: color-mix(in srgb, var(--border) 60%, transparent);">
+              <div class="h-full rounded-full bar-transition" style="width: ${(reg.r2 * 100).toFixed(1)}%; background: ${color};"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>Mean Absolute Error</span>
+              <span class="font-medium text-[var(--foreground)]">${reg.mae}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Init
+    renderStrategySplit();
+    renderHealthDonut();
+    renderSwitchCharts();
+    updateFilterPills();
+    renderSkuTable();
+    renderFolds();
+    renderCM();
+    renderFeatures();
+    renderRegressors();
+
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    function syncThemeLabel() {
+      themeBtn.textContent = document.documentElement.classList.contains("dark") ? "☀ Light" : "☾ Dark";
+    }
+    syncThemeLabel();
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("birla-theme", isDark ? "dark" : "light");
+      syncThemeLabel();
+    });
+  </script>
+</body>
+</html>

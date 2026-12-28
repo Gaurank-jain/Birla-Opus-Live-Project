@@ -1,0 +1,21 @@
+id,name,type,severity,affected_materials,supply_reduction_pct,price_increase_pct,affected_skus_pct,duration_weeks,n_expected_actions,chessboard_strategy
+DISRUPT-001,TiO2 Chemours Force Majeure,supply_shock,critical,titanium_dioxide_rutile,25,20,85,12,5,strategic_partnership
+DISRUPT-002,Crude Oil Spike Above $120/bbl,commodity_price_shock,high,mineral_turpentine_oil|naphtha|acrylic_emulsion|alkyd_resin,0,35,60,8,5,volume_concentration
+DISRUPT-003,Gujarat Monsoon Port Closure,logistics_disruption,high,titanium_dioxide_rutile|vinyl_acetate_monomer|phthalocyanine_blue,40,5,45,3,5,securing_supply
+DISRUPT-004,India VOC Regulation Tightening,regulatory_change,medium,mineral_turpentine_oil|alkyd_resin,0,10,30,26,5,product_specification_change
+DISRUPT-005,INR Depreciation Beyond 100/USD,currency_shock,high,titanium_dioxide_rutile|phthalocyanine_blue|vinyl_acetate_monomer|defoamer_silicone|thickener_hec,0,15,50,16,5,global_sourcing_rebalance
+DISRUPT-006,China TiO2 Export Restrictions,geopolitical,critical,titanium_dioxide_rutile|iron_oxide_yellow|phthalocyanine_blue,30,40,80,52,5,strategic_alliance
+DISRUPT-007,Major Supplier Bankruptcy,supplier_financial_distress,critical,dispersing_agent|defoamer_silicone,100,25,20,8,5,securing_supply
+DISRUPT-008,Suez Canal Blockage,logistics_disruption,high,titanium_dioxide_rutile|phthalocyanine_blue|thickener_hec,15,8,40,4,5,logistics_optimization
+DISRUPT-009,India Anti-Dumping Duty on Chinese Pigments,regulatory_change,medium,iron_oxide_yellow|phthalocyanine_blue,0,20,25,52,5,specification_optimization
+DISRUPT-010,Housing Boom Demand Surge,demand_spike,medium,titanium_dioxide_rutile|acrylic_emulsion|calcium_carbonate,0,10,100,26,5,volume_concentration
+DISRUPT-011,Acrylic Monomer Plant Outage (BASF),supply_shock,high,acrylic_emulsion,35,25,70,6,5,leverage_backward_integration
+DISRUPT-012,Red Sea Shipping Crisis,logistics_disruption,high,titanium_dioxide_rutile|vinyl_acetate_monomer|dispersing_agent|thickener_hec,10,12,50,20,5,logistics_risk_management
+DISRUPT-013,Ilmenite Mining Ban in Tamil Nadu,regulatory_change,medium,titanium_dioxide_rutile,15,8,85,16,4,securing_domestic_supply
+DISRUPT-014,Energy Crisis in Europe,commodity_price_shock,high,titanium_dioxide_rutile|dispersing_agent|defoamer_silicone,20,18,55,20,4,geographic_diversification
+DISRUPT-015,BIS Quality Standard Revision,regulatory_change,low,titanium_dioxide_rutile|acrylic_emulsion|calcium_carbonate,0,3,40,52,4,specification_management
+DISRUPT-016,Kaolin Mine Flooding (Rajasthan),supply_shock,medium,kaolin_clay,50,15,20,8,3,material_substitution
+DISRUPT-017,Container Shortage Asia-India Route,logistics_disruption,medium,vinyl_acetate_monomer|dispersing_agent|thickener_hec,20,5,25,10,4,logistics_optimization
+DISRUPT-018,Carbon Tax on Imports,regulatory_change,medium,titanium_dioxide_rutile|vinyl_acetate_monomer|phthalocyanine_blue,0,8,50,52,4,sustainability_led_sourcing
+DISRUPT-019,Festive Season Demand Spike (Diwali),demand_spike,low,titanium_dioxide_rutile|acrylic_emulsion|calcium_carbonate|iron_oxide_yellow,0,5,100,8,4,demand_planning_integration
+DISRUPT-020,Pandemic Lockdown (COVID-like),black_swan,critical,titanium_dioxide_rutile|acrylic_emulsion|mineral_turpentine_oil|calcium_carbonate|vinyl_acetate_monomer|phthalocyanine_blue|iron_oxide_yellow,60,10,100,12,5,resilience_building

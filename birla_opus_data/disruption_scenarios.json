@@ -1,0 +1,595 @@
+[
+  {
+    "id": "DISRUPT-001",
+    "name": "TiO2 Chemours Force Majeure",
+    "type": "supply_shock",
+    "severity": "critical",
+    "affected_materials": [
+      "titanium_dioxide_rutile"
+    ],
+    "trigger_signals": [
+      "supplier_force_majeure_announcement",
+      "tio2_spot_price_spike_gt_15pct"
+    ],
+    "duration_estimate_weeks": 12,
+    "impact": {
+      "supply_reduction_pct": 25,
+      "price_increase_pct": 20,
+      "affected_skus_pct": 85
+    },
+    "expected_agent_actions": [
+      "activate_alternate_suppliers_Tronox_Lomon",
+      "increase_safety_stock_tio2_to_8_weeks",
+      "reformulate_economy_range_reduce_tio2_loading",
+      "hedge_forward_contracts_3_months",
+      "alert_sales_team_potential_price_revision"
+    ],
+    "chessboard_strategy": "strategic_partnership",
+    "historical_precedent": "Chemours_2022_operational_issues"
+  },
+  {
+    "id": "DISRUPT-002",
+    "name": "Crude Oil Spike Above $120/bbl",
+    "type": "commodity_price_shock",
+    "severity": "high",
+    "affected_materials": [
+      "mineral_turpentine_oil",
+      "naphtha",
+      "acrylic_emulsion",
+      "alkyd_resin"
+    ],
+    "trigger_signals": [
+      "brent_crude_gt_110_sustained_2_weeks",
+      "naphtha_crack_spread_widening"
+    ],
+    "duration_estimate_weeks": 8,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 35,
+      "affected_skus_pct": 60
+    },
+    "expected_agent_actions": [
+      "lock_in_solvent_contracts_at_current_rates",
+      "accelerate_water_based_formulation_shift",
+      "increase_backward_integration_emulsion_production",
+      "evaluate_bio_based_solvent_alternatives",
+      "implement_price_adjustment_formula_with_dealers"
+    ],
+    "chessboard_strategy": "volume_concentration",
+    "historical_precedent": "2022_Ukraine_crude_spike"
+  },
+  {
+    "id": "DISRUPT-003",
+    "name": "Gujarat Monsoon Port Closure",
+    "type": "logistics_disruption",
+    "severity": "high",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "vinyl_acetate_monomer",
+      "phthalocyanine_blue"
+    ],
+    "trigger_signals": [
+      "imd_red_alert_gujarat",
+      "kandla_port_operations_suspended"
+    ],
+    "duration_estimate_weeks": 3,
+    "impact": {
+      "supply_reduction_pct": 40,
+      "price_increase_pct": 5,
+      "affected_skus_pct": 45
+    },
+    "expected_agent_actions": [
+      "reroute_imports_through_nhava_sheva_or_mundra",
+      "activate_buffer_stock_at_inland_warehouses",
+      "prioritize_premium_sku_production",
+      "coordinate_with_logistics_team_alternate_rail_routes",
+      "pre_position_inventory_at_southern_plants"
+    ],
+    "chessboard_strategy": "securing_supply",
+    "historical_precedent": "2023_Gujarat_floods"
+  },
+  {
+    "id": "DISRUPT-004",
+    "name": "India VOC Regulation Tightening",
+    "type": "regulatory_change",
+    "severity": "medium",
+    "affected_materials": [
+      "mineral_turpentine_oil",
+      "alkyd_resin"
+    ],
+    "trigger_signals": [
+      "cpcb_draft_notification_voc_limits",
+      "industry_body_circular"
+    ],
+    "duration_estimate_weeks": 26,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 10,
+      "affected_skus_pct": 30
+    },
+    "expected_agent_actions": [
+      "accelerate_waterborne_formulation_R&D",
+      "audit_current_voc_content_all_skus",
+      "source_low_voc_alternative_solvents",
+      "engage_regulatory_affairs_for_compliance_timeline",
+      "communicate_reformulation_plan_to_quality_team"
+    ],
+    "chessboard_strategy": "product_specification_change",
+    "historical_precedent": "EU_Paints_Directive_2004/42/EC"
+  },
+  {
+    "id": "DISRUPT-005",
+    "name": "INR Depreciation Beyond 100/USD",
+    "type": "currency_shock",
+    "severity": "high",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "phthalocyanine_blue",
+      "vinyl_acetate_monomer",
+      "defoamer_silicone",
+      "thickener_hec"
+    ],
+    "trigger_signals": [
+      "usd_inr_gt_98_sustained",
+      "rbi_intervention_signal"
+    ],
+    "duration_estimate_weeks": 16,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 15,
+      "affected_skus_pct": 50
+    },
+    "expected_agent_actions": [
+      "increase_domestic_sourcing_ratio",
+      "negotiate_inr_denominated_contracts",
+      "hedge_forex_exposure_6_months",
+      "evaluate_KMML_Travancore_tio2_expansion",
+      "accelerate_import_substitution_roadmap"
+    ],
+    "chessboard_strategy": "global_sourcing_rebalance",
+    "historical_precedent": "2022_INR_depreciation"
+  },
+  {
+    "id": "DISRUPT-006",
+    "name": "China TiO2 Export Restrictions",
+    "type": "geopolitical",
+    "severity": "critical",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "iron_oxide_yellow",
+      "phthalocyanine_blue"
+    ],
+    "trigger_signals": [
+      "china_mofcom_export_control_announcement",
+      "chinese_tio2_fob_price_spike"
+    ],
+    "duration_estimate_weeks": 52,
+    "impact": {
+      "supply_reduction_pct": 30,
+      "price_increase_pct": 40,
+      "affected_skus_pct": 80
+    },
+    "expected_agent_actions": [
+      "diversify_to_non_china_tio2_sources",
+      "negotiate_long_term_offtake_with_Tronox_Chemours",
+      "evaluate_india_ilmenite_processing_capacity",
+      "strategic_inventory_buildup_6_months",
+      "reformulate_to_reduce_tio2_loading_across_range"
+    ],
+    "chessboard_strategy": "strategic_alliance",
+    "historical_precedent": "China_rare_earth_export_controls_2010"
+  },
+  {
+    "id": "DISRUPT-007",
+    "name": "Major Supplier Bankruptcy",
+    "type": "supplier_financial_distress",
+    "severity": "critical",
+    "affected_materials": [
+      "dispersing_agent",
+      "defoamer_silicone"
+    ],
+    "trigger_signals": [
+      "altman_z_score_lt_1.8",
+      "credit_rating_downgrade_3_notches",
+      "payment_delays_gt_60_days"
+    ],
+    "duration_estimate_weeks": 8,
+    "impact": {
+      "supply_reduction_pct": 100,
+      "price_increase_pct": 25,
+      "affected_skus_pct": 20
+    },
+    "expected_agent_actions": [
+      "emergency_qualification_of_alternate_supplier",
+      "activate_safety_stock",
+      "negotiate_spot_purchase_from_alternate",
+      "assess_formulation_flexibility_for_substitution",
+      "update_supplier_risk_monitoring_frequency"
+    ],
+    "chessboard_strategy": "securing_supply",
+    "historical_precedent": "generic_specialty_chem_insolvency"
+  },
+  {
+    "id": "DISRUPT-008",
+    "name": "Suez Canal Blockage",
+    "type": "logistics_disruption",
+    "severity": "high",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "phthalocyanine_blue",
+      "thickener_hec"
+    ],
+    "trigger_signals": [
+      "suez_canal_traffic_halted",
+      "container_rates_spike_gt_50pct"
+    ],
+    "duration_estimate_weeks": 4,
+    "impact": {
+      "supply_reduction_pct": 15,
+      "price_increase_pct": 8,
+      "affected_skus_pct": 40
+    },
+    "expected_agent_actions": [
+      "evaluate_cape_of_good_hope_routing_cost",
+      "air_freight_critical_additives",
+      "draw_down_safety_stock_selectively",
+      "shift_sourcing_to_non_europe_suppliers_temporarily",
+      "monitor_vessel_tracking_for_eta_updates"
+    ],
+    "chessboard_strategy": "logistics_optimization",
+    "historical_precedent": "Ever_Given_2021"
+  },
+  {
+    "id": "DISRUPT-009",
+    "name": "India Anti-Dumping Duty on Chinese Pigments",
+    "type": "regulatory_change",
+    "severity": "medium",
+    "affected_materials": [
+      "iron_oxide_yellow",
+      "phthalocyanine_blue"
+    ],
+    "trigger_signals": [
+      "dgtr_investigation_initiation",
+      "preliminary_duty_announcement"
+    ],
+    "duration_estimate_weeks": 52,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 20,
+      "affected_skus_pct": 25
+    },
+    "expected_agent_actions": [
+      "evaluate_domestic_pigment_suppliers_capacity",
+      "qualify_non_china_import_sources_Japan_Germany",
+      "assess_total_cost_impact_with_duty",
+      "lobby_through_industry_association_IPCA",
+      "build_inventory_before_duty_implementation"
+    ],
+    "chessboard_strategy": "specification_optimization",
+    "historical_precedent": "India_ADD_on_Chinese_TiO2_2015"
+  },
+  {
+    "id": "DISRUPT-010",
+    "name": "Housing Boom Demand Surge",
+    "type": "demand_spike",
+    "severity": "medium",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "acrylic_emulsion",
+      "calcium_carbonate"
+    ],
+    "trigger_signals": [
+      "india_housing_starts_up_gt_20pct_yoy",
+      "cement_production_index_rising"
+    ],
+    "duration_estimate_weeks": 26,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 10,
+      "affected_skus_pct": 100
+    },
+    "expected_agent_actions": [
+      "increase_procurement_volume_15pct_ahead",
+      "negotiate_volume_discounts_with_top_suppliers",
+      "expand_emulsion_in_house_capacity_utilization",
+      "lock_in_6_month_forward_contracts",
+      "coordinate_with_demand_planning_for_sku_mix"
+    ],
+    "chessboard_strategy": "volume_concentration",
+    "historical_precedent": "India_post_COVID_housing_boom_2021"
+  },
+  {
+    "id": "DISRUPT-011",
+    "name": "Acrylic Monomer Plant Outage (BASF)",
+    "type": "supply_shock",
+    "severity": "high",
+    "affected_materials": [
+      "acrylic_emulsion"
+    ],
+    "trigger_signals": [
+      "basf_plant_shutdown_notification",
+      "mma_spot_price_spike"
+    ],
+    "duration_estimate_weeks": 6,
+    "impact": {
+      "supply_reduction_pct": 35,
+      "price_increase_pct": 25,
+      "affected_skus_pct": 70
+    },
+    "expected_agent_actions": [
+      "maximize_in_house_emulsion_production",
+      "source_emergency_MMA_from_Dow",
+      "reformulate_to_stretch_emulsion_coverage",
+      "prioritize_premium_product_lines",
+      "communicate_supply_constraints_to_sales"
+    ],
+    "chessboard_strategy": "leverage_backward_integration",
+    "historical_precedent": "BASF_Ludwigshafen_2016"
+  },
+  {
+    "id": "DISRUPT-012",
+    "name": "Red Sea Shipping Crisis",
+    "type": "logistics_disruption",
+    "severity": "high",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "vinyl_acetate_monomer",
+      "dispersing_agent",
+      "thickener_hec"
+    ],
+    "trigger_signals": [
+      "houthi_attack_commercial_vessel",
+      "shipping_insurance_premium_spike",
+      "fbx_asia_europe_rate_gt_5000"
+    ],
+    "duration_estimate_weeks": 20,
+    "impact": {
+      "supply_reduction_pct": 10,
+      "price_increase_pct": 12,
+      "affected_skus_pct": 50
+    },
+    "expected_agent_actions": [
+      "accept_cape_routing_longer_lead_times",
+      "increase_safety_stock_imported_materials",
+      "consolidate_shipments_to_reduce_per_unit_freight",
+      "negotiate_freight_cost_sharing_with_suppliers",
+      "evaluate_air_freight_for_critical_additives_only"
+    ],
+    "chessboard_strategy": "logistics_risk_management",
+    "historical_precedent": "Houthi_Red_Sea_attacks_2024"
+  },
+  {
+    "id": "DISRUPT-013",
+    "name": "Ilmenite Mining Ban in Tamil Nadu",
+    "type": "regulatory_change",
+    "severity": "medium",
+    "affected_materials": [
+      "titanium_dioxide_rutile"
+    ],
+    "trigger_signals": [
+      "ngt_order_mining_suspension",
+      "kmml_production_curtailment"
+    ],
+    "duration_estimate_weeks": 16,
+    "impact": {
+      "supply_reduction_pct": 15,
+      "price_increase_pct": 8,
+      "affected_skus_pct": 85
+    },
+    "expected_agent_actions": [
+      "increase_imported_tio2_share_temporarily",
+      "evaluate_australian_ilmenite_feedstock",
+      "support_KMML_compliance_documentation",
+      "build_strategic_tio2_reserve"
+    ],
+    "chessboard_strategy": "securing_domestic_supply",
+    "historical_precedent": "India_beach_sand_mining_regulations"
+  },
+  {
+    "id": "DISRUPT-014",
+    "name": "Energy Crisis in Europe",
+    "type": "commodity_price_shock",
+    "severity": "high",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "dispersing_agent",
+      "defoamer_silicone"
+    ],
+    "trigger_signals": [
+      "eu_natural_gas_price_spike",
+      "european_chem_production_cuts_announced"
+    ],
+    "duration_estimate_weeks": 20,
+    "impact": {
+      "supply_reduction_pct": 20,
+      "price_increase_pct": 18,
+      "affected_skus_pct": 55
+    },
+    "expected_agent_actions": [
+      "diversify_sourcing_away_from_europe",
+      "qualify_asian_alternatives_for_eu_additives",
+      "negotiate_take_or_pay_contracts_to_ensure_allocation",
+      "monitor_european_plant_utilization_rates"
+    ],
+    "chessboard_strategy": "geographic_diversification",
+    "historical_precedent": "2022_European_energy_crisis"
+  },
+  {
+    "id": "DISRUPT-015",
+    "name": "BIS Quality Standard Revision",
+    "type": "regulatory_change",
+    "severity": "low",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "acrylic_emulsion",
+      "calcium_carbonate"
+    ],
+    "trigger_signals": [
+      "bis_draft_standard_notification",
+      "ipca_industry_feedback_window"
+    ],
+    "duration_estimate_weeks": 52,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 3,
+      "affected_skus_pct": 40
+    },
+    "expected_agent_actions": [
+      "review_new_specs_vs_current_formulations",
+      "source_higher_grade_raw_materials_if_needed",
+      "submit_industry_feedback_through_IPCA",
+      "plan_formulation_adjustments_6_months_ahead"
+    ],
+    "chessboard_strategy": "specification_management",
+    "historical_precedent": "IS_15489_revision"
+  },
+  {
+    "id": "DISRUPT-016",
+    "name": "Kaolin Mine Flooding (Rajasthan)",
+    "type": "supply_shock",
+    "severity": "medium",
+    "affected_materials": [
+      "kaolin_clay"
+    ],
+    "trigger_signals": [
+      "mine_closure_notification",
+      "kaolin_spot_prices_rising"
+    ],
+    "duration_estimate_weeks": 8,
+    "impact": {
+      "supply_reduction_pct": 50,
+      "price_increase_pct": 15,
+      "affected_skus_pct": 20
+    },
+    "expected_agent_actions": [
+      "activate_alternate_kaolin_suppliers_Gujarat",
+      "evaluate_calcined_clay_substitution",
+      "increase_CaCO3_proportion_in_economy_range"
+    ],
+    "chessboard_strategy": "material_substitution",
+    "historical_precedent": "generic"
+  },
+  {
+    "id": "DISRUPT-017",
+    "name": "Container Shortage Asia-India Route",
+    "type": "logistics_disruption",
+    "severity": "medium",
+    "affected_materials": [
+      "vinyl_acetate_monomer",
+      "dispersing_agent",
+      "thickener_hec"
+    ],
+    "trigger_signals": [
+      "container_availability_index_low",
+      "booking_rejection_rate_gt_30pct"
+    ],
+    "duration_estimate_weeks": 10,
+    "impact": {
+      "supply_reduction_pct": 20,
+      "price_increase_pct": 5,
+      "affected_skus_pct": 25
+    },
+    "expected_agent_actions": [
+      "book_containers_4_weeks_in_advance",
+      "negotiate_dedicated_container_allocation",
+      "switch_to_bulk_tanker_for_VAM",
+      "source_from_domestic_alternatives_where_possible"
+    ],
+    "chessboard_strategy": "logistics_optimization",
+    "historical_precedent": "2021_container_crisis"
+  },
+  {
+    "id": "DISRUPT-018",
+    "name": "Carbon Tax on Imports",
+    "type": "regulatory_change",
+    "severity": "medium",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "vinyl_acetate_monomer",
+      "phthalocyanine_blue"
+    ],
+    "trigger_signals": [
+      "cbam_notification_india",
+      "carbon_border_adjustment_draft"
+    ],
+    "duration_estimate_weeks": 52,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 8,
+      "affected_skus_pct": 50
+    },
+    "expected_agent_actions": [
+      "calculate_carbon_intensity_per_supplier",
+      "prefer_low_carbon_suppliers_in_tenders",
+      "increase_domestic_sourcing_to_avoid_cbam",
+      "invest_in_carbon_footprint_tracking_tools"
+    ],
+    "chessboard_strategy": "sustainability_led_sourcing",
+    "historical_precedent": "EU_CBAM_2026"
+  },
+  {
+    "id": "DISRUPT-019",
+    "name": "Festive Season Demand Spike (Diwali)",
+    "type": "demand_spike",
+    "severity": "low",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "acrylic_emulsion",
+      "calcium_carbonate",
+      "iron_oxide_yellow"
+    ],
+    "trigger_signals": [
+      "dealer_order_pipeline_gt_30pct_above_normal",
+      "sept_oct_seasonal_pattern"
+    ],
+    "duration_estimate_weeks": 8,
+    "impact": {
+      "supply_reduction_pct": 0,
+      "price_increase_pct": 5,
+      "affected_skus_pct": 100
+    },
+    "expected_agent_actions": [
+      "pre_build_inventory_july_august",
+      "confirm_supplier_capacity_for_peak",
+      "lock_in_transportation_capacity",
+      "coordinate_with_plant_production_schedules"
+    ],
+    "chessboard_strategy": "demand_planning_integration",
+    "historical_precedent": "annual_seasonal_cycle"
+  },
+  {
+    "id": "DISRUPT-020",
+    "name": "Pandemic Lockdown (COVID-like)",
+    "type": "black_swan",
+    "severity": "critical",
+    "affected_materials": [
+      "titanium_dioxide_rutile",
+      "acrylic_emulsion",
+      "mineral_turpentine_oil",
+      "calcium_carbonate",
+      "vinyl_acetate_monomer",
+      "phthalocyanine_blue",
+      "iron_oxide_yellow"
+    ],
+    "trigger_signals": [
+      "government_lockdown_announcement",
+      "port_operations_restricted",
+      "manufacturing_shutdown_order"
+    ],
+    "duration_estimate_weeks": 12,
+    "impact": {
+      "supply_reduction_pct": 60,
+      "price_increase_pct": 10,
+      "affected_skus_pct": 100
+    },
+    "expected_agent_actions": [
+      "classify_paint_as_essential_industry_seek_exemption",
+      "activate_emergency_procurement_protocol",
+      "prioritize_local_suppliers_with_operational_plants",
+      "shift_to_e_procurement_for_contactless_ordering",
+      "build_90_day_strategic_reserves_post_event"
+    ],
+    "chessboard_strategy": "resilience_building",
+    "historical_precedent": "COVID_19_2020"
+  }
+]

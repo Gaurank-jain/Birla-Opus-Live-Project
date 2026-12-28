@@ -1,0 +1,1572 @@
+{
+  "TiO2_supply_shock": {
+    "titanium_dioxide_rutile": {
+      "cost_optimization": [
+        2.0,
+        1.2
+      ],
+      "supply_continuity": [
+        1.5,
+        0.8
+      ],
+      "quality_compliance": [
+        4.5,
+        0.4
+      ],
+      "supplier_risk_mitigation": [
+        1.8,
+        0.9
+      ],
+      "lead_time_reduction": [
+        1.5,
+        0.7
+      ],
+      "sustainability_esg": [
+        3.0,
+        0.8
+      ]
+    },
+    "acrylic_emulsion": {
+      "cost_optimization": [
+        4.0,
+        0.5
+      ],
+      "supply_continuity": [
+        4.5,
+        0.4
+      ],
+      "quality_compliance": [
+        4.2,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        4.5,
+        0.3
+      ],
+      "lead_time_reduction": [
+        4.0,
+        0.5
+      ],
+      "sustainability_esg": [
+        3.8,
+        0.6
+      ]
+    },
+    "calcium_carbonate": {
+      "cost_optimization": [
+        4.5,
+        0.3
+      ],
+      "supply_continuity": [
+        4.8,
+        0.2
+      ],
+      "quality_compliance": [
+        3.5,
+        0.6
+      ],
+      "supplier_risk_mitigation": [
+        4.5,
+        0.3
+      ],
+      "lead_time_reduction": [
+        4.5,
+        0.3
+      ],
+      "sustainability_esg": [
+        4.0,
+        0.5
+      ]
+    },
+    "mineral_turpentine_oil": {
+      "cost_optimization": [
+        2.5,
+        0.9
+      ],
+      "supply_continuity": [
+        3.0,
+        0.8
+      ],
+      "quality_compliance": [
+        3.8,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        2.8,
+        0.8
+      ],
+      "lead_time_reduction": [
+        3.0,
+        0.7
+      ],
+      "sustainability_esg": [
+        2.0,
+        0.9
+      ]
+    },
+    "phthalocyanine_blue": {
+      "cost_optimization": [
+        2.2,
+        1.0
+      ],
+      "supply_continuity": [
+        2.5,
+        0.9
+      ],
+      "quality_compliance": [
+        4.0,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        2.0,
+        0.9
+      ],
+      "lead_time_reduction": [
+        2.0,
+        0.8
+      ],
+      "sustainability_esg": [
+        3.2,
+        0.7
+      ]
+    },
+    "iron_oxide_yellow": {
+      "cost_optimization": [
+        3.8,
+        0.5
+      ],
+      "supply_continuity": [
+        4.0,
+        0.5
+      ],
+      "quality_compliance": [
+        4.0,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.5,
+        0.6
+      ],
+      "lead_time_reduction": [
+        3.8,
+        0.5
+      ],
+      "sustainability_esg": [
+        3.5,
+        0.6
+      ]
+    },
+    "vinyl_acetate_monomer": {
+      "cost_optimization": [
+        2.8,
+        0.8
+      ],
+      "supply_continuity": [
+        3.2,
+        0.7
+      ],
+      "quality_compliance": [
+        3.5,
+        0.6
+      ],
+      "supplier_risk_mitigation": [
+        3.0,
+        0.7
+      ],
+      "lead_time_reduction": [
+        3.0,
+        0.7
+      ],
+      "sustainability_esg": [
+        3.0,
+        0.7
+      ]
+    },
+    "kaolin_clay": {
+      "cost_optimization": [
+        4.5,
+        0.3
+      ],
+      "supply_continuity": [
+        4.8,
+        0.2
+      ],
+      "quality_compliance": [
+        3.2,
+        0.7
+      ],
+      "supplier_risk_mitigation": [
+        4.5,
+        0.3
+      ],
+      "lead_time_reduction": [
+        4.5,
+        0.3
+      ],
+      "sustainability_esg": [
+        4.2,
+        0.4
+      ]
+    },
+    "alkyd_resin": {
+      "cost_optimization": [
+        3.0,
+        0.7
+      ],
+      "supply_continuity": [
+        3.5,
+        0.6
+      ],
+      "quality_compliance": [
+        3.8,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.2,
+        0.7
+      ],
+      "lead_time_reduction": [
+        3.0,
+        0.7
+      ],
+      "sustainability_esg": [
+        2.5,
+        0.8
+      ]
+    },
+    "dispersing_agent": {
+      "cost_optimization": [
+        3.5,
+        0.6
+      ],
+      "supply_continuity": [
+        3.8,
+        0.5
+      ],
+      "quality_compliance": [
+        4.2,
+        0.4
+      ],
+      "supplier_risk_mitigation": [
+        3.5,
+        0.6
+      ],
+      "lead_time_reduction": [
+        3.5,
+        0.6
+      ],
+      "sustainability_esg": [
+        3.5,
+        0.6
+      ]
+    },
+    "defoamer_silicone": {
+      "cost_optimization": [
+        3.2,
+        0.7
+      ],
+      "supply_continuity": [
+        3.5,
+        0.6
+      ],
+      "quality_compliance": [
+        4.0,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.2,
+        0.7
+      ],
+      "lead_time_reduction": [
+        3.5,
+        0.6
+      ],
+      "sustainability_esg": [
+        3.0,
+        0.7
+      ]
+    },
+    "thickener_hec": {
+      "cost_optimization": [
+        3.0,
+        0.7
+      ],
+      "supply_continuity": [
+        3.5,
+        0.6
+      ],
+      "quality_compliance": [
+        4.2,
+        0.4
+      ],
+      "supplier_risk_mitigation": [
+        3.0,
+        0.7
+      ],
+      "lead_time_reduction": [
+        3.2,
+        0.7
+      ],
+      "sustainability_esg": [
+        3.2,
+        0.7
+      ]
+    }
+  },
+  "crude_oil_price_spike": {
+    "titanium_dioxide_rutile": {
+      "cost_optimization": [
+        1.95,
+        1.21
+      ],
+      "supply_continuity": [
+        1.72,
+        0.74
+      ],
+      "quality_compliance": [
+        4.34,
+        0.31
+      ],
+      "supplier_risk_mitigation": [
+        1.57,
+        0.8
+      ],
+      "lead_time_reduction": [
+        1.29,
+        0.7
+      ],
+      "sustainability_esg": [
+        3.29,
+        0.84
+      ]
+    },
+    "acrylic_emulsion": {
+      "cost_optimization": [
+        2.43,
+        0.48
+      ],
+      "supply_continuity": [
+        3.81,
+        0.37
+      ],
+      "quality_compliance": [
+        3.94,
+        0.57
+      ],
+      "supplier_risk_mitigation": [
+        4.57,
+        0.22
+      ],
+      "lead_time_reduction": [
+        3.74,
+        0.42
+      ],
+      "sustainability_esg": [
+        4.08,
+        0.52
+      ]
+    },
+    "calcium_carbonate": {
+      "cost_optimization": [
+        5.0,
+        0.39
+      ],
+      "supply_continuity": [
+        4.52,
+        0.2
+      ],
+      "quality_compliance": [
+        3.49,
+        0.68
+      ],
+      "supplier_risk_mitigation": [
+        4.31,
+        0.25
+      ],
+      "lead_time_reduction": [
+        4.35,
+        0.21
+      ],
+      "sustainability_esg": [
+        4.1,
+        0.56
+      ]
+    },
+    "mineral_turpentine_oil": {
+      "cost_optimization": [
+        1.0,
+        0.81
+      ],
+      "supply_continuity": [
+        2.33,
+        0.85
+      ],
+      "quality_compliance": [
+        3.89,
+        0.47
+      ],
+      "supplier_risk_mitigation": [
+        3.0,
+        0.83
+      ],
+      "lead_time_reduction": [
+        3.05,
+        0.71
+      ],
+      "sustainability_esg": [
+        1.84,
+        0.89
+      ]
+    },
+    "phthalocyanine_blue": {
+      "cost_optimization": [
+        2.38,
+        1.04
+      ],
+      "supply_continuity": [
+        2.41,
+        0.96
+      ],
+      "quality_compliance": [
+        4.2,
+        0.41
+      ],
+      "supplier_risk_mitigation": [
+        1.79,
+        0.84
+      ],
+      "lead_time_reduction": [
+        1.71,
+        0.85
+      ],
+      "sustainability_esg": [
+        3.29,
+        0.71
+      ]
+    },
+    "iron_oxide_yellow": {
+      "cost_optimization": [
+        4.6,
+        0.47
+      ],
+      "supply_continuity": [
+        3.82,
+        0.42
+      ],
+      "quality_compliance": [
+        3.9,
+        0.57
+      ],
+      "supplier_risk_mitigation": [
+        3.56,
+        0.51
+      ],
+      "lead_time_reduction": [
+        3.76,
+        0.41
+      ],
+      "sustainability_esg": [
+        3.57,
+        0.52
+      ]
+    },
+    "vinyl_acetate_monomer": {
+      "cost_optimization": [
+        2.61,
+        0.83
+      ],
+      "supply_continuity": [
+        3.4,
+        0.72
+      ],
+      "quality_compliance": [
+        3.38,
+        0.63
+      ],
+      "supplier_risk_mitigation": [
+        2.86,
+        0.6
+      ],
+      "lead_time_reduction": [
+        2.86,
+        0.74
+      ],
+      "sustainability_esg": [
+        3.08,
+        0.64
+      ]
+    },
+    "kaolin_clay": {
+      "cost_optimization": [
+        5.0,
+        0.37
+      ],
+      "supply_continuity": [
+        4.67,
+        0.29
+      ],
+      "quality_compliance": [
+        3.06,
+        0.61
+      ],
+      "supplier_risk_mitigation": [
+        4.51,
+        0.37
+      ],
+      "lead_time_reduction": [
+        4.56,
+        0.31
+      ],
+      "sustainability_esg": [
+        4.19,
+        0.36
+      ]
+    },
+    "alkyd_resin": {
+      "cost_optimization": [
+        1.38,
+        0.68
+      ],
+      "supply_continuity": [
+        2.73,
+        0.69
+      ],
+      "quality_compliance": [
+        3.54,
+        0.45
+      ],
+      "supplier_risk_mitigation": [
+        3.47,
+        0.73
+      ],
+      "lead_time_reduction": [
+        2.74,
+        0.69
+      ],
+      "sustainability_esg": [
+        2.59,
+        0.88
+      ]
+    },
+    "dispersing_agent": {
+      "cost_optimization": [
+        3.25,
+        0.68
+      ],
+      "supply_continuity": [
+        3.96,
+        0.46
+      ],
+      "quality_compliance": [
+        4.22,
+        0.47
+      ],
+      "supplier_risk_mitigation": [
+        3.35,
+        0.64
+      ],
+      "lead_time_reduction": [
+        3.54,
+        0.51
+      ],
+      "sustainability_esg": [
+        3.36,
+        0.58
+      ]
+    },
+    "defoamer_silicone": {
+      "cost_optimization": [
+        2.98,
+        0.79
+      ],
+      "supply_continuity": [
+        3.35,
+        0.55
+      ],
+      "quality_compliance": [
+        4.06,
+        0.51
+      ],
+      "supplier_risk_mitigation": [
+        3.09,
+        0.67
+      ],
+      "lead_time_reduction": [
+        3.5,
+        0.68
+      ],
+      "sustainability_esg": [
+        2.75,
+        0.78
+      ]
+    },
+    "thickener_hec": {
+      "cost_optimization": [
+        3.26,
+        0.74
+      ],
+      "supply_continuity": [
+        3.68,
+        0.58
+      ],
+      "quality_compliance": [
+        4.48,
+        0.45
+      ],
+      "supplier_risk_mitigation": [
+        3.11,
+        0.69
+      ],
+      "lead_time_reduction": [
+        3.03,
+        0.74
+      ],
+      "sustainability_esg": [
+        3.34,
+        0.6
+      ]
+    }
+  },
+  "monsoon_logistics_disruption": {
+    "titanium_dioxide_rutile": {
+      "cost_optimization": [
+        1.89,
+        1.21
+      ],
+      "supply_continuity": [
+        1.83,
+        0.73
+      ],
+      "quality_compliance": [
+        4.31,
+        0.3
+      ],
+      "supplier_risk_mitigation": [
+        1.57,
+        0.88
+      ],
+      "lead_time_reduction": [
+        1.5,
+        0.73
+      ],
+      "sustainability_esg": [
+        2.88,
+        0.73
+      ]
+    },
+    "acrylic_emulsion": {
+      "cost_optimization": [
+        4.25,
+        0.53
+      ],
+      "supply_continuity": [
+        4.61,
+        0.44
+      ],
+      "quality_compliance": [
+        4.09,
+        0.52
+      ],
+      "supplier_risk_mitigation": [
+        4.39,
+        0.33
+      ],
+      "lead_time_reduction": [
+        4.19,
+        0.4
+      ],
+      "sustainability_esg": [
+        3.98,
+        0.52
+      ]
+    },
+    "calcium_carbonate": {
+      "cost_optimization": [
+        4.21,
+        0.22
+      ],
+      "supply_continuity": [
+        2.84,
+        0.27
+      ],
+      "quality_compliance": [
+        3.76,
+        0.53
+      ],
+      "supplier_risk_mitigation": [
+        4.46,
+        0.39
+      ],
+      "lead_time_reduction": [
+        2.73,
+        0.37
+      ],
+      "sustainability_esg": [
+        3.85,
+        0.45
+      ]
+    },
+    "mineral_turpentine_oil": {
+      "cost_optimization": [
+        2.29,
+        0.85
+      ],
+      "supply_continuity": [
+        2.94,
+        0.86
+      ],
+      "quality_compliance": [
+        3.9,
+        0.43
+      ],
+      "supplier_risk_mitigation": [
+        2.61,
+        0.79
+      ],
+      "lead_time_reduction": [
+        3.23,
+        0.69
+      ],
+      "sustainability_esg": [
+        2.17,
+        0.94
+      ]
+    },
+    "phthalocyanine_blue": {
+      "cost_optimization": [
+        2.43,
+        1.0
+      ],
+      "supply_continuity": [
+        2.43,
+        0.89
+      ],
+      "quality_compliance": [
+        4.18,
+        0.46
+      ],
+      "supplier_risk_mitigation": [
+        1.82,
+        0.97
+      ],
+      "lead_time_reduction": [
+        1.99,
+        0.83
+      ],
+      "sustainability_esg": [
+        3.0,
+        0.61
+      ]
+    },
+    "iron_oxide_yellow": {
+      "cost_optimization": [
+        3.64,
+        0.49
+      ],
+      "supply_continuity": [
+        3.72,
+        0.45
+      ],
+      "quality_compliance": [
+        4.27,
+        0.49
+      ],
+      "supplier_risk_mitigation": [
+        3.2,
+        0.66
+      ],
+      "lead_time_reduction": [
+        3.68,
+        0.43
+      ],
+      "sustainability_esg": [
+        3.58,
+        0.63
+      ]
+    },
+    "vinyl_acetate_monomer": {
+      "cost_optimization": [
+        2.69,
+        0.84
+      ],
+      "supply_continuity": [
+        3.43,
+        0.67
+      ],
+      "quality_compliance": [
+        3.5,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.05,
+        0.66
+      ],
+      "lead_time_reduction": [
+        3.09,
+        0.75
+      ],
+      "sustainability_esg": [
+        2.9,
+        0.73
+      ]
+    },
+    "kaolin_clay": {
+      "cost_optimization": [
+        4.77,
+        0.23
+      ],
+      "supply_continuity": [
+        2.98,
+        0.2
+      ],
+      "quality_compliance": [
+        3.47,
+        0.61
+      ],
+      "supplier_risk_mitigation": [
+        4.43,
+        0.23
+      ],
+      "lead_time_reduction": [
+        2.36,
+        0.38
+      ],
+      "sustainability_esg": [
+        4.22,
+        0.37
+      ]
+    },
+    "alkyd_resin": {
+      "cost_optimization": [
+        3.28,
+        0.61
+      ],
+      "supply_continuity": [
+        3.21,
+        0.65
+      ],
+      "quality_compliance": [
+        3.83,
+        0.57
+      ],
+      "supplier_risk_mitigation": [
+        3.2,
+        0.79
+      ],
+      "lead_time_reduction": [
+        2.9,
+        0.65
+      ],
+      "sustainability_esg": [
+        2.73,
+        0.81
+      ]
+    },
+    "dispersing_agent": {
+      "cost_optimization": [
+        3.22,
+        0.5
+      ],
+      "supply_continuity": [
+        3.51,
+        0.55
+      ],
+      "quality_compliance": [
+        4.28,
+        0.32
+      ],
+      "supplier_risk_mitigation": [
+        3.68,
+        0.66
+      ],
+      "lead_time_reduction": [
+        3.58,
+        0.62
+      ],
+      "sustainability_esg": [
+        3.46,
+        0.64
+      ]
+    },
+    "defoamer_silicone": {
+      "cost_optimization": [
+        3.13,
+        0.79
+      ],
+      "supply_continuity": [
+        3.55,
+        0.63
+      ],
+      "quality_compliance": [
+        4.26,
+        0.6
+      ],
+      "supplier_risk_mitigation": [
+        3.22,
+        0.62
+      ],
+      "lead_time_reduction": [
+        3.52,
+        0.68
+      ],
+      "sustainability_esg": [
+        2.82,
+        0.65
+      ]
+    },
+    "thickener_hec": {
+      "cost_optimization": [
+        2.87,
+        0.65
+      ],
+      "supply_continuity": [
+        3.69,
+        0.61
+      ],
+      "quality_compliance": [
+        3.95,
+        0.4
+      ],
+      "supplier_risk_mitigation": [
+        3.12,
+        0.61
+      ],
+      "lead_time_reduction": [
+        3.02,
+        0.6
+      ],
+      "sustainability_esg": [
+        3.32,
+        0.68
+      ]
+    }
+  },
+  "regulatory_ban_voc_solvent": {
+    "titanium_dioxide_rutile": {
+      "cost_optimization": [
+        1.71,
+        1.15
+      ],
+      "supply_continuity": [
+        1.32,
+        0.81
+      ],
+      "quality_compliance": [
+        4.46,
+        0.38
+      ],
+      "supplier_risk_mitigation": [
+        1.7,
+        0.81
+      ],
+      "lead_time_reduction": [
+        1.4,
+        0.73
+      ],
+      "sustainability_esg": [
+        3.02,
+        0.82
+      ]
+    },
+    "acrylic_emulsion": {
+      "cost_optimization": [
+        3.8,
+        0.41
+      ],
+      "supply_continuity": [
+        4.66,
+        0.44
+      ],
+      "quality_compliance": [
+        5.0,
+        0.59
+      ],
+      "supplier_risk_mitigation": [
+        4.38,
+        0.35
+      ],
+      "lead_time_reduction": [
+        3.87,
+        0.52
+      ],
+      "sustainability_esg": [
+        5.0,
+        0.59
+      ]
+    },
+    "calcium_carbonate": {
+      "cost_optimization": [
+        4.57,
+        0.4
+      ],
+      "supply_continuity": [
+        4.79,
+        0.2
+      ],
+      "quality_compliance": [
+        3.77,
+        0.63
+      ],
+      "supplier_risk_mitigation": [
+        4.4,
+        0.25
+      ],
+      "lead_time_reduction": [
+        4.21,
+        0.22
+      ],
+      "sustainability_esg": [
+        4.29,
+        0.51
+      ]
+    },
+    "mineral_turpentine_oil": {
+      "cost_optimization": [
+        2.67,
+        0.85
+      ],
+      "supply_continuity": [
+        3.2,
+        0.84
+      ],
+      "quality_compliance": [
+        1.52,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.05,
+        0.81
+      ],
+      "lead_time_reduction": [
+        2.79,
+        0.78
+      ],
+      "sustainability_esg": [
+        1.0,
+        0.98
+      ]
+    },
+    "phthalocyanine_blue": {
+      "cost_optimization": [
+        2.23,
+        0.98
+      ],
+      "supply_continuity": [
+        2.51,
+        0.87
+      ],
+      "quality_compliance": [
+        3.75,
+        0.41
+      ],
+      "supplier_risk_mitigation": [
+        1.75,
+        0.98
+      ],
+      "lead_time_reduction": [
+        1.91,
+        0.7
+      ],
+      "sustainability_esg": [
+        3.14,
+        0.73
+      ]
+    },
+    "iron_oxide_yellow": {
+      "cost_optimization": [
+        3.88,
+        0.58
+      ],
+      "supply_continuity": [
+        3.91,
+        0.59
+      ],
+      "quality_compliance": [
+        3.71,
+        0.43
+      ],
+      "supplier_risk_mitigation": [
+        3.49,
+        0.63
+      ],
+      "lead_time_reduction": [
+        3.75,
+        0.56
+      ],
+      "sustainability_esg": [
+        3.53,
+        0.5
+      ]
+    },
+    "vinyl_acetate_monomer": {
+      "cost_optimization": [
+        2.73,
+        0.83
+      ],
+      "supply_continuity": [
+        3.05,
+        0.64
+      ],
+      "quality_compliance": [
+        3.59,
+        0.59
+      ],
+      "supplier_risk_mitigation": [
+        3.29,
+        0.79
+      ],
+      "lead_time_reduction": [
+        2.88,
+        0.61
+      ],
+      "sustainability_esg": [
+        2.81,
+        0.69
+      ]
+    },
+    "kaolin_clay": {
+      "cost_optimization": [
+        4.45,
+        0.29
+      ],
+      "supply_continuity": [
+        4.55,
+        0.2
+      ],
+      "quality_compliance": [
+        3.15,
+        0.75
+      ],
+      "supplier_risk_mitigation": [
+        4.27,
+        0.33
+      ],
+      "lead_time_reduction": [
+        4.43,
+        0.35
+      ],
+      "sustainability_esg": [
+        4.31,
+        0.34
+      ]
+    },
+    "alkyd_resin": {
+      "cost_optimization": [
+        3.12,
+        0.67
+      ],
+      "supply_continuity": [
+        3.7,
+        0.5
+      ],
+      "quality_compliance": [
+        3.69,
+        0.5
+      ],
+      "supplier_risk_mitigation": [
+        3.08,
+        0.68
+      ],
+      "lead_time_reduction": [
+        3.05,
+        0.65
+      ],
+      "sustainability_esg": [
+        2.72,
+        0.76
+      ]
+    },
+    "dispersing_agent": {
+      "cost_optimization": [
+        3.61,
+        0.69
+      ],
+      "supply_continuity": [
+        3.56,
+        0.58
+      ],
+      "quality_compliance": [
+        4.01,
+        0.39
+      ],
+      "supplier_risk_mitigation": [
+        3.27,
+        0.69
+      ],
+      "lead_time_reduction": [
+        3.39,
+        0.6
+      ],
+      "sustainability_esg": [
+        3.78,
+        0.53
+      ]
+    },
+    "defoamer_silicone": {
+      "cost_optimization": [
+        2.95,
+        0.74
+      ],
+      "supply_continuity": [
+        3.23,
+        0.53
+      ],
+      "quality_compliance": [
+        3.85,
+        0.4
+      ],
+      "supplier_risk_mitigation": [
+        3.11,
+        0.61
+      ],
+      "lead_time_reduction": [
+        3.76,
+        0.6
+      ],
+      "sustainability_esg": [
+        2.72,
+        0.75
+      ]
+    },
+    "thickener_hec": {
+      "cost_optimization": [
+        2.84,
+        0.78
+      ],
+      "supply_continuity": [
+        3.22,
+        0.52
+      ],
+      "quality_compliance": [
+        4.12,
+        0.46
+      ],
+      "supplier_risk_mitigation": [
+        3.26,
+        0.79
+      ],
+      "lead_time_reduction": [
+        3.02,
+        0.67
+      ],
+      "sustainability_esg": [
+        3.41,
+        0.76
+      ]
+    }
+  },
+  "new_plant_commissioning": {
+    "titanium_dioxide_rutile": {
+      "cost_optimization": [
+        2.56,
+        1.12
+      ],
+      "supply_continuity": [
+        1.22,
+        0.78
+      ],
+      "quality_compliance": [
+        4.71,
+        0.44
+      ],
+      "supplier_risk_mitigation": [
+        1.75,
+        0.94
+      ],
+      "lead_time_reduction": [
+        1.0,
+        0.77
+      ],
+      "sustainability_esg": [
+        2.87,
+        0.85
+      ]
+    },
+    "acrylic_emulsion": {
+      "cost_optimization": [
+        4.09,
+        0.52
+      ],
+      "supply_continuity": [
+        4.39,
+        0.37
+      ],
+      "quality_compliance": [
+        4.06,
+        0.41
+      ],
+      "supplier_risk_mitigation": [
+        4.26,
+        0.33
+      ],
+      "lead_time_reduction": [
+        3.6,
+        0.53
+      ],
+      "sustainability_esg": [
+        3.76,
+        0.62
+      ]
+    },
+    "calcium_carbonate": {
+      "cost_optimization": [
+        4.98,
+        0.4
+      ],
+      "supply_continuity": [
+        4.73,
+        0.25
+      ],
+      "quality_compliance": [
+        3.69,
+        0.67
+      ],
+      "supplier_risk_mitigation": [
+        4.6,
+        0.25
+      ],
+      "lead_time_reduction": [
+        4.19,
+        0.31
+      ],
+      "sustainability_esg": [
+        4.14,
+        0.55
+      ]
+    },
+    "mineral_turpentine_oil": {
+      "cost_optimization": [
+        2.62,
+        0.81
+      ],
+      "supply_continuity": [
+        3.17,
+        0.83
+      ],
+      "quality_compliance": [
+        3.51,
+        0.41
+      ],
+      "supplier_risk_mitigation": [
+        2.75,
+        0.83
+      ],
+      "lead_time_reduction": [
+        2.27,
+        0.74
+      ],
+      "sustainability_esg": [
+        1.91,
+        0.93
+      ]
+    },
+    "phthalocyanine_blue": {
+      "cost_optimization": [
+        2.36,
+        0.95
+      ],
+      "supply_continuity": [
+        2.29,
+        0.94
+      ],
+      "quality_compliance": [
+        4.07,
+        0.41
+      ],
+      "supplier_risk_mitigation": [
+        1.77,
+        0.97
+      ],
+      "lead_time_reduction": [
+        1.36,
+        0.89
+      ],
+      "sustainability_esg": [
+        3.49,
+        0.76
+      ]
+    },
+    "iron_oxide_yellow": {
+      "cost_optimization": [
+        3.88,
+        0.42
+      ],
+      "supply_continuity": [
+        4.2,
+        0.48
+      ],
+      "quality_compliance": [
+        3.72,
+        0.42
+      ],
+      "supplier_risk_mitigation": [
+        3.37,
+        0.55
+      ],
+      "lead_time_reduction": [
+        3.02,
+        0.54
+      ],
+      "sustainability_esg": [
+        3.23,
+        0.56
+      ]
+    },
+    "vinyl_acetate_monomer": {
+      "cost_optimization": [
+        3.22,
+        0.85
+      ],
+      "supply_continuity": [
+        3.37,
+        0.65
+      ],
+      "quality_compliance": [
+        3.3,
+        0.62
+      ],
+      "supplier_risk_mitigation": [
+        3.18,
+        0.75
+      ],
+      "lead_time_reduction": [
+        2.64,
+        0.68
+      ],
+      "sustainability_esg": [
+        3.13,
+        0.78
+      ]
+    },
+    "kaolin_clay": {
+      "cost_optimization": [
+        4.87,
+        0.23
+      ],
+      "supply_continuity": [
+        5.0,
+        0.2
+      ],
+      "quality_compliance": [
+        2.91,
+        0.66
+      ],
+      "supplier_risk_mitigation": [
+        4.42,
+        0.39
+      ],
+      "lead_time_reduction": [
+        4.14,
+        0.29
+      ],
+      "sustainability_esg": [
+        4.24,
+        0.38
+      ]
+    },
+    "alkyd_resin": {
+      "cost_optimization": [
+        3.54,
+        0.72
+      ],
+      "supply_continuity": [
+        3.42,
+        0.69
+      ],
+      "quality_compliance": [
+        3.99,
+        0.48
+      ],
+      "supplier_risk_mitigation": [
+        3.48,
+        0.61
+      ],
+      "lead_time_reduction": [
+        2.73,
+        0.69
+      ],
+      "sustainability_esg": [
+        2.49,
+        0.88
+      ]
+    },
+    "dispersing_agent": {
+      "cost_optimization": [
+        3.75,
+        0.59
+      ],
+      "supply_continuity": [
+        3.64,
+        0.54
+      ],
+      "quality_compliance": [
+        4.33,
+        0.43
+      ],
+      "supplier_risk_mitigation": [
+        3.3,
+        0.67
+      ],
+      "lead_time_reduction": [
+        2.99,
+        0.52
+      ],
+      "sustainability_esg": [
+        3.32,
+        0.53
+      ]
+    },
+    "defoamer_silicone": {
+      "cost_optimization": [
+        3.29,
+        0.7
+      ],
+      "supply_continuity": [
+        3.65,
+        0.64
+      ],
+      "quality_compliance": [
+        4.28,
+        0.6
+      ],
+      "supplier_risk_mitigation": [
+        3.27,
+        0.77
+      ],
+      "lead_time_reduction": [
+        3.25,
+        0.6
+      ],
+      "sustainability_esg": [
+        3.2,
+        0.71
+      ]
+    },
+    "thickener_hec": {
+      "cost_optimization": [
+        3.45,
+        0.76
+      ],
+      "supply_continuity": [
+        3.74,
+        0.6
+      ],
+      "quality_compliance": [
+        3.95,
+        0.31
+      ],
+      "supplier_risk_mitigation": [
+        3.12,
+        0.72
+      ],
+      "lead_time_reduction": [
+        2.91,
+        0.64
+      ],
+      "sustainability_esg": [
+        3.39,
+        0.8
+      ]
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "portfolio_summary": {
+    "total_spend_cr": 1089.2,
+    "potential_savings_cr": 3.23,
+    "working_capital_unlocked_cr": 36.79,
+    "avg_otd_current_pct": 82.6,
+    "avg_otd_recommended_pct": 83.4,
+    "portfolio_health": {
+      "green": 12,
+      "yellow": 0,
+      "red": 8
+    },
+    "strategy_split": {
+      "Local": 14,
+      "Global": 1,
+      "Mix": 5
+    }
+  },
+  "sku_recommendations": [
+    {
+      "sku_id": "SKU-001",
+      "sku_name": "Rutile TiO\u2082 (R-902+)",
+      "category": "Pigments & Opacifiers",
+      "current_strategy": "Global",
+      "recommended_strategy": "Mix",
+      "model_confidence": 0.972,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Move to Mix (50/50)",
+      "current_kpis": {
+        "unit_cost_inr": 295864.04,
+        "otd_pct": 77.2,
+        "lead_time_days": 37.0,
+        "wc_lakhs": 6689.74
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 339206.24,
+        "otd_pct": 72.9,
+        "lead_time_days": 25.0,
+        "wc_lakhs": 3378.19
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-002",
+      "sku_name": "Anatase TiO\u2082 (Economy)",
+      "category": "Pigments & Opacifiers",
+      "current_strategy": "Mix",
+      "recommended_strategy": "Global",
+      "model_confidence": 0.935,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Switch to Global",
+      "current_kpis": {
+        "unit_cost_inr": 304804.4,
+        "otd_pct": 73.9,
+        "lead_time_days": 26.0,
+        "wc_lakhs": 1166.62
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 295864.04,
+        "otd_pct": 80.1,
+        "lead_time_days": 40.0,
+        "wc_lakhs": 2382.93
+      },
+      "savings_pct": 2.93,
+      "annual_savings_cr": 3.23
+    },
+    {
+      "sku_id": "SKU-003",
+      "sku_name": "Pure Acrylic Emulsion (Ext)",
+      "category": "Binders & Resins",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 104219.71,
+        "otd_pct": 88.5,
+        "lead_time_days": 12.0,
+        "wc_lakhs": 1268.41
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 104219.71,
+        "otd_pct": 88.5,
+        "lead_time_days": 12.0,
+        "wc_lakhs": 1268.41
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-004",
+      "sku_name": "Styrene-Acrylic Copolymer",
+      "category": "Binders & Resins",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 111457.19,
+        "otd_pct": 89.2,
+        "lead_time_days": 11.0,
+        "wc_lakhs": 526.39
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 111457.19,
+        "otd_pct": 89.2,
+        "lead_time_days": 11.0,
+        "wc_lakhs": 526.39
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-005",
+      "sku_name": "Alkyd Resin (Long Oil)",
+      "category": "Binders & Resins",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 37794.88,
+        "otd_pct": 85.8,
+        "lead_time_days": 14.0,
+        "wc_lakhs": 131.87
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 37794.88,
+        "otd_pct": 85.8,
+        "lead_time_days": 14.0,
+        "wc_lakhs": 131.87
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-006",
+      "sku_name": "Calcium Carbonate (CaCO\u2083 Extender)",
+      "category": "Extenders & Fillers",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 4687.98,
+        "otd_pct": 81.6,
+        "lead_time_days": 6.0,
+        "wc_lakhs": 46.49
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 4687.98,
+        "otd_pct": 81.6,
+        "lead_time_days": 6.0,
+        "wc_lakhs": 46.49
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-007",
+      "sku_name": "Calcined Kaolin Clay",
+      "category": "Extenders & Fillers",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 5066.05,
+        "otd_pct": 70.0,
+        "lead_time_days": 10.0,
+        "wc_lakhs": 24.65
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 5066.05,
+        "otd_pct": 70.0,
+        "lead_time_days": 10.0,
+        "wc_lakhs": 24.65
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-008",
+      "sku_name": "Talc (Micronized)",
+      "category": "Extenders & Fillers",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 4309.92,
+        "otd_pct": 81.9,
+        "lead_time_days": 5.0,
+        "wc_lakhs": 4.85
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 4309.92,
+        "otd_pct": 81.9,
+        "lead_time_days": 5.0,
+        "wc_lakhs": 4.85
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-009",
+      "sku_name": "Mineral Turpentine Oil (MTO)",
+      "category": "Solvents & Thinners",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 53755.43,
+        "otd_pct": 79.6,
+        "lead_time_days": 6.0,
+        "wc_lakhs": 115.89
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 53755.43,
+        "otd_pct": 79.6,
+        "lead_time_days": 6.0,
+        "wc_lakhs": 115.89
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-010",
+      "sku_name": "Specialty Regional Hydrocarbon Solvents",
+      "category": "Solvents & Thinners",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 68687.49,
+        "otd_pct": 82.4,
+        "lead_time_days": 8.0,
+        "wc_lakhs": 100.64
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 68687.49,
+        "otd_pct": 82.4,
+        "lead_time_days": 8.0,
+        "wc_lakhs": 100.64
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-011",
+      "sku_name": "Phthalo Blue 15:3 (CI 74160)",
+      "category": "Organic Pigments",
+      "current_strategy": "Mix",
+      "recommended_strategy": "Mix",
+      "model_confidence": 0.845,
+      "health_flag": "Optimal",
+      "recommended_move": "Maintain Mix",
+      "current_kpis": {
+        "unit_cost_inr": 1589.59,
+        "otd_pct": 81.7,
+        "lead_time_days": 29.0,
+        "wc_lakhs": 1.4
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 1589.59,
+        "otd_pct": 81.7,
+        "lead_time_days": 29.0,
+        "wc_lakhs": 1.4
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-012",
+      "sku_name": "Iron Oxide Yellow 920",
+      "category": "Inorganic Pigments",
+      "current_strategy": "Mix",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Switch to Local",
+      "current_kpis": {
+        "unit_cost_inr": 1406.51,
+        "otd_pct": 87.3,
+        "lead_time_days": 33.0,
+        "wc_lakhs": 4.9
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 1420.7,
+        "otd_pct": 86.4,
+        "lead_time_days": 3.0,
+        "wc_lakhs": 0.45
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-013",
+      "sku_name": "Carbon Black (Lamp)",
+      "category": "Inorganic Pigments",
+      "current_strategy": "Global",
+      "recommended_strategy": "Local",
+      "model_confidence": 0.954,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Switch to Local",
+      "current_kpis": {
+        "unit_cost_inr": 1289.8,
+        "otd_pct": 75.0,
+        "lead_time_days": 60.0,
+        "wc_lakhs": 2.43
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 1933.32,
+        "otd_pct": 85.2,
+        "lead_time_days": 2.0,
+        "wc_lakhs": 0.06
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-014",
+      "sku_name": "Vinyl Acetate Monomer (VAM)",
+      "category": "Monomers & Intermediates",
+      "current_strategy": "Global",
+      "recommended_strategy": "Mix",
+      "model_confidence": 0.995,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Move to Mix (50/50)",
+      "current_kpis": {
+        "unit_cost_inr": 148376.58,
+        "otd_pct": 79.4,
+        "lead_time_days": 53.0,
+        "wc_lakhs": 2504.59
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 167551.78,
+        "otd_pct": 77.9,
+        "lead_time_days": 32.0,
+        "wc_lakhs": 1136.53
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-015",
+      "sku_name": "Dispersing Agent (Polymeric)",
+      "category": "Additives",
+      "current_strategy": "Mix",
+      "recommended_strategy": "Local",
+      "model_confidence": 0.995,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Switch to Local",
+      "current_kpis": {
+        "unit_cost_inr": 150905.58,
+        "otd_pct": 89.0,
+        "lead_time_days": 29.0,
+        "wc_lakhs": 69.43
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 154882.07,
+        "otd_pct": 89.2,
+        "lead_time_days": 14.0,
+        "wc_lakhs": 34.37
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-016",
+      "sku_name": "Defoamer (Silicone-based)",
+      "category": "Additives",
+      "current_strategy": "Mix",
+      "recommended_strategy": "Mix",
+      "model_confidence": 0.999,
+      "health_flag": "Optimal",
+      "recommended_move": "Maintain Mix",
+      "current_kpis": {
+        "unit_cost_inr": 78210.8,
+        "otd_pct": 89.0,
+        "lead_time_days": 22.0,
+        "wc_lakhs": 19.84
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 78210.8,
+        "otd_pct": 89.0,
+        "lead_time_days": 22.0,
+        "wc_lakhs": 19.84
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-017",
+      "sku_name": "Thickener HEC (Natrosol)",
+      "category": "Additives",
+      "current_strategy": "Global",
+      "recommended_strategy": "Local",
+      "model_confidence": 0.948,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Switch to Local",
+      "current_kpis": {
+        "unit_cost_inr": 133901.62,
+        "otd_pct": 80.0,
+        "lead_time_days": 60.0,
+        "wc_lakhs": 167.23
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 205544.43,
+        "otd_pct": 87.3,
+        "lead_time_days": 8.0,
+        "wc_lakhs": 15.8
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-018",
+      "sku_name": "In-Can Preservative (BIT)",
+      "category": "Additives",
+      "current_strategy": "Global",
+      "recommended_strategy": "Mix",
+      "model_confidence": 0.995,
+      "health_flag": "Switch Needed",
+      "recommended_move": "Move to Mix (50/50)",
+      "current_kpis": {
+        "unit_cost_inr": 129559.13,
+        "otd_pct": 89.4,
+        "lead_time_days": 39.0,
+        "wc_lakhs": 46.29
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 176236.76,
+        "otd_pct": 87.6,
+        "lead_time_days": 27.0,
+        "wc_lakhs": 24.39
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-019",
+      "sku_name": "Corrugated Cartons & Printed Labels",
+      "category": "Secondary Packaging",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 3931.86,
+        "otd_pct": 82.8,
+        "lead_time_days": 5.0,
+        "wc_lakhs": 3.21
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 3931.86,
+        "otd_pct": 82.8,
+        "lead_time_days": 5.0,
+        "wc_lakhs": 3.21
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    },
+    {
+      "sku_id": "SKU-020",
+      "sku_name": "HDPE Containers (1L\u201320L)",
+      "category": "Primary Packaging",
+      "current_strategy": "Local",
+      "recommended_strategy": "Local",
+      "model_confidence": 1.0,
+      "health_flag": "Optimal",
+      "recommended_move": "Stay Local",
+      "current_kpis": {
+        "unit_cost_inr": 82507.27,
+        "otd_pct": 88.3,
+        "lead_time_days": 10.0,
+        "wc_lakhs": 183.94
+      },
+      "recommended_kpis": {
+        "unit_cost_inr": 82507.27,
+        "otd_pct": 88.3,
+        "lead_time_days": 10.0,
+        "wc_lakhs": 183.94
+      },
+      "savings_pct": 0.0,
+      "annual_savings_cr": 0.0
+    }
+  ]
+}

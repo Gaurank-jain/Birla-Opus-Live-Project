@@ -1,0 +1,110 @@
+{
+  "classifier": {
+    "model": "RandomForestClassifier",
+    "n_estimators": 200,
+    "cv_folds": 5,
+    "class_weights": "balanced",
+    "mean_accuracy": 0.9625,
+    "std_accuracy": 0.021316672118416615,
+    "mean_precision": 0.9667952443170009,
+    "std_precision": 0.018109212265323894,
+    "mean_recall": 0.9625,
+    "std_recall": 0.021316672118416615,
+    "mean_f1": 0.9635857514634847,
+    "std_f1": 0.020229280577193053,
+    "fold_results": [
+      {
+        "fold": 1,
+        "accuracy": 0.9285714285714286,
+        "precision": 0.9396985767991407,
+        "recall": 0.9285714285714286,
+        "f1": 0.9317919983242564
+      },
+      {
+        "fold": 2,
+        "accuracy": 0.9732142857142857,
+        "precision": 0.9791666666666667,
+        "recall": 0.9732142857142857,
+        "f1": 0.9746693121693122
+      },
+      {
+        "fold": 3,
+        "accuracy": 0.9821428571428571,
+        "precision": 0.9825783972125436,
+        "recall": 0.9821428571428571,
+        "f1": 0.9819223985890652
+      },
+      {
+        "fold": 4,
+        "accuracy": 0.9732142857142857,
+        "precision": 0.975615763546798,
+        "recall": 0.9732142857142857,
+        "f1": 0.9738322599748317
+      },
+      {
+        "fold": 5,
+        "accuracy": 0.9553571428571429,
+        "precision": 0.9569168173598553,
+        "recall": 0.9553571428571429,
+        "f1": 0.9557127882599581
+      }
+    ],
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        2,
+        389,
+        8
+      ],
+      [
+        5,
+        6,
+        130
+      ]
+    ],
+    "class_names": [
+      "Global",
+      "Local",
+      "Mix"
+    ],
+    "top_features": {
+      "import_share_pct": 0.13589349872071177,
+      "cost_dom_mult": 0.12618802926122022,
+      "avg_lead_imported_days": 0.060453740291631065,
+      "quality_weight": 0.058392454474026134,
+      "n_imported_suppliers": 0.05759766395491804,
+      "commodity_price_usd": 0.0541565414765373,
+      "risk_global": 0.05135227325283878,
+      "avg_otif_domestic": 0.04403094119148607,
+      "imported_landed_cost_inr": 0.04181141972689663,
+      "annual_volume_tons": 0.04005024167419578,
+      "avg_quality_domestic": 0.038540470558485446,
+      "supplier_conc_imported": 0.03527602349694679,
+      "risk_mix": 0.030350098626013646,
+      "mix_landed_cost_inr": 0.026046605441769656,
+      "cost_imp_mult": 0.0237817137344636
+    }
+  },
+  "kpi_regressors": {
+    "On-Time Delivery %": {
+      "MAE": 1.8526777084551058,
+      "R\u00b2": 0.826699491249772
+    },
+    "Lead Time (days)": {
+      "MAE": 2.3128800542587324,
+      "R\u00b2": 0.8143832766031875
+    },
+    "Working Capital (\u20b9 Lakhs)": {
+      "MAE": 66.55341698999933,
+      "R\u00b2": 0.9395656129310003
+    },
+    "Savings %": {
+      "MAE": 0.05216747136478652,
+      "R\u00b2": 0.6034842428524144
+    }
+  }
+}
